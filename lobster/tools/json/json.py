@@ -214,7 +214,7 @@ class LOBSTER_Json(LOBSTER_Per_File_Tool):
 
 def load_item(file_name, options_test_list):
     try:
-        with open(file_name, encoding="UTF-8") as fd:
+        with open(file_name, encoding="UTF-8-SIG") as fd:
             data = json.load(fd)
         data = get_item(root     = data,
                         path     = options_test_list,

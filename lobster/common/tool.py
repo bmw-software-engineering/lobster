@@ -217,7 +217,7 @@ class LOBSTER_Tool(MetaDataToolBase, SupportedCommonConfigKeys, metaclass=ABCMet
         if options.inputs_from_file:
             if not os.path.isfile(options.inputs_from_file):
                 self._argument_parser.error(f"cannot open {options.inputs_from_file}")
-            with open(options.inputs_from_file, "r", encoding="UTF-8") as fd:
+            with open(options.inputs_from_file, "r", encoding="UTF-8-SIG") as fd:
                 for line_no, raw_line in enumerate(fd, 1):
                     line = raw_line.split("#", 1)[0].strip()
                     if not line:

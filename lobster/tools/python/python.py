@@ -422,7 +422,7 @@ def process_file(file_name, options):
 
     items = []
     try:
-        with open(file_name, encoding="UTF-8") as fd:
+        with open(file_name, encoding="UTF-8-SIG") as fd:
             ast = cst.parse_module(fd.read())
 
         ast = cst.MetadataWrapper(ast)
