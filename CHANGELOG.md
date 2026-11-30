@@ -4,6 +4,8 @@
 
 ### 1.1.3-dev
 
+* All LOBSTER tools that read user input files now accept files which start 
+  with a UTF-8 byte order mark (BOM).
 
 ### 1.1.2
 
