@@ -17,7 +17,6 @@
 
 from pathlib import Path
 import unittest
-from lobster.tools.core.html_report.html_report import is_dot_available
 from tests_system.lobster_html_report.lobster_UI_system_test_case_base import (
     LobsterUISystemTestCaseBase)
 from tests_system.asserter import Asserter
@@ -31,7 +30,17 @@ class LobsterHtmlReportInputFileTest(LobsterUISystemTestCaseBase):
     def setUp(self):
         super().setUp()
         self.test_runner = self.create_test_runner()
+        self.test_runner.cmd_args.dot = "/nonexistent/lobster-dot"
         self.output_dir = Path(Path(__file__).parents[0])
+
+    @staticmethod
+    def expected_stdout(output_filename: str) -> str:
+        return (
+            "warning: dot utility not found, report will not include "
+            "the tracing policy visualisation\n"
+            "> please install Graphviz (https://graphviz.org)\n"
+            f"LOBSTER HTML report written to {output_filename}\n"
+        )
 
     def test_lobster_file_is_missing(self):
         # lobster-trace: html_req.Missing_Lobster_File
@@ -74,16 +83,7 @@ class LobsterHtmlReportInputFileTest(LobsterUISystemTestCaseBase):
         completed_process = self.test_runner.run_tool_test()
         asserter = Asserter(self, completed_process, self.test_runner)
 
-        if is_dot_available(dot=None):
-            expected_stdout = f"LOBSTER HTML report written to {output_filename}\n"
-
-        else:
-            expected_stdout = (
-                "warning: dot utility not found, report will not include "
-                "the tracing policy visualisation\n"
-                "> please install Graphviz (https://graphviz.org)\n"
-                f"LOBSTER HTML report written to {output_filename}\n"
-            )
+        expected_stdout = self.expected_stdout(output_filename)
 
         asserter.assertStdOutText(expected_stdout)
         asserter.assertExitCode(0)
@@ -93,11 +93,7 @@ class LobsterHtmlReportInputFileTest(LobsterUISystemTestCaseBase):
         """Verify that 'custom_data' values are correctly
         displayed in the HTML report header."""
         # lobster-trace: html_req.HTML_Report_Displays_Custom_data
-        dot_present = is_dot_available(dot=None)
-        if dot_present:
-            output_filename = "custom_data_tracing_policy.html"
-        else:
-            output_filename = "custom_data.html"
+        output_filename = "custom_data.html"
         input_file = self._data_directory / "custom_data_report.lobster"
 
         self.output_dir = self.create_output_directory_and_copy_expected(
@@ -113,15 +109,7 @@ class LobsterHtmlReportInputFileTest(LobsterUISystemTestCaseBase):
 
         completed_process = self.test_runner.run_tool_test()
         asserter = Asserter(self, completed_process, self.test_runner)
-        if dot_present:
-            expected_stdout = f"LOBSTER HTML report written to {output_filename}\n"
-        else:
-            expected_stdout = (
-                "warning: dot utility not found, report will not include "
-                "the tracing policy visualisation\n"
-                "> please install Graphviz (https://graphviz.org)\n"
-                f"LOBSTER HTML report written to {output_filename}\n"
-            )
+        expected_stdout = self.expected_stdout(output_filename)
 
         asserter.assertStdOutText(expected_stdout)
         asserter.assertExitCode(0)
@@ -147,16 +135,7 @@ class LobsterHtmlReportInputFileTest(LobsterUISystemTestCaseBase):
         completed_process = self.test_runner.run_tool_test()
         asserter = Asserter(self, completed_process, self.test_runner)
 
-        if is_dot_available(dot=None):
-            expected_stdout = f"LOBSTER HTML report written to {output_filename}\n"
-
-        else:
-            expected_stdout = (
-                "warning: dot utility not found, report will not include "
-                "the tracing policy visualisation\n"
-                "> please install Graphviz (https://graphviz.org)\n"
-                f"LOBSTER HTML report written to {output_filename}\n"
-            )
+        expected_stdout = self.expected_stdout(output_filename)
 
         asserter.assertStdOutText(expected_stdout)
         asserter.assertExitCode(0)

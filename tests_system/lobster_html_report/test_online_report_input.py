@@ -31,6 +31,7 @@ class LobsterOnlineReportInputTest(LobsterUISystemTestCaseBase):
     def setUp(self):
         super().setUp()
         self.test_runner = self.create_test_runner()
+        self.test_runner.cmd_args.dot = "/nonexistent/lobster-dot"
         self.output_dir = Path(Path(__file__).parents[0])
 
     def test_online_report_input(self):
