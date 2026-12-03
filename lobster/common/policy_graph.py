@@ -33,6 +33,7 @@ ORDERING_SWEEPS = 4
 GAUGE_RADIUS = 24
 
 EDGE_COLOR = "#64748b"
+# Keep one accent stripe color for all policy node level types.
 NODE_ACCENT = "#719fbd"
 
 

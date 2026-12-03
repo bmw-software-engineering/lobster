@@ -6,7 +6,7 @@
 
 * `lobster-html-report`:
   - Render the tracing policy diagram without Graphviz or other external tools,
-    using uniform white nodes with coloured accent stripes by level type.
+    using uniform white nodes with a shared coloured accent stripe.
   - Remove the `--dot` option and `dot_path` API parameter.
   - Clearly mark the tracing policy visualization as not qualified for safety-related use.
 

@@ -51,8 +51,8 @@ class PolicyGraphTest(unittest.TestCase):
         # lobster-trace: core_html_report_req.Policy_Graph_Layers
         self.assertEqual(compute_layers(["a", "b"], []), [["a", "b"]])
 
-    def test_all_nodes_use_the_same_box_design(self):
-        """Use identical box geometry regardless of descriptive node labels."""
+    def test_all_nodes_use_the_same_box_design_and_accent_color(self):
+        """Use identical box geometry and one shared accent stripe color."""
         # lobster-trace: core_html_report_req.Policy_Graph_Node_Shapes
         nodes = [
             PolicyNode("a", "Requirements"),
@@ -67,7 +67,7 @@ class PolicyGraphTest(unittest.TestCase):
         self.assertEqual(len({box.get("rx") for box in boxes}), 1)
         self.assertEqual(len({box.get("height") for box in boxes}), 1)
         self.assertEqual(len({box.get("fill") for box in boxes}), 1)
-        self.assertEqual(len({stripe.get("fill") for stripe in stripes}), 1)
+        self.assertEqual({stripe.get("fill") for stripe in stripes}, {"#719fbd"})
 
     def test_node_labels_are_bold(self):
         """Emphasize node labels in the SVG."""
