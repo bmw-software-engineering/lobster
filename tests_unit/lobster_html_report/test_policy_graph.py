@@ -51,6 +51,20 @@ class PolicyGraphTest(unittest.TestCase):
         # lobster-trace: core_html_report_req.Policy_Graph_Layers
         self.assertEqual(compute_layers(["a", "b"], []), [["a", "b"]])
 
+    def test_deep_linear_graph_is_layered_without_recursion_failures(self):
+        """Handle very deep acyclic graphs without recursive traversal."""
+        # lobster-trace: core_html_report_req.Policy_Graph_Layers
+        node_count = 1500
+        identifiers = [f"n{i}" for i in range(node_count)]
+        edges = [
+            PolicyEdge(identifiers[i], identifiers[i + 1])
+            for i in range(node_count - 1)
+        ]
+        layers = compute_layers(identifiers, edges)
+        self.assertEqual(len(layers), node_count)
+        self.assertEqual(layers[0], ["n0"])
+        self.assertEqual(layers[-1], [f"n{node_count - 1}"])
+
     def test_all_nodes_use_the_same_box_design_and_accent_color(self):
         """Use identical box geometry and one shared accent stripe color."""
         # lobster-trace: core_html_report_req.Policy_Graph_Node_Shapes

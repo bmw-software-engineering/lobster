@@ -16,6 +16,7 @@
 # <https://www.gnu.org/licenses/>.
 """Dependency-free layered SVG rendering of a tracing policy."""
 
+from collections import deque
 import html
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Set, Tuple
@@ -65,19 +66,33 @@ def _find_back_edges(
     on_stack: Set[str] = set()
     visited: Set[str] = set()
 
-    def visit(node: str) -> None:
-        visited.add(node)
-        on_stack.add(node)
-        for target in successors[node]:
+    for identifier in identifiers:
+        if identifier in visited:
+            continue
+
+        visited.add(identifier)
+        on_stack.add(identifier)
+        stack: List[Tuple[str, int]] = [(identifier, 0)]
+
+        while stack:
+            node, edge_index = stack[-1]
+            targets = successors[node]
+
+            if edge_index >= len(targets):
+                on_stack.discard(node)
+                stack.pop()
+                continue
+
+            target = targets[edge_index]
+            stack[-1] = (node, edge_index + 1)
+
             if target in on_stack:
                 back_edges.add((node, target))
             elif target not in visited:
-                visit(target)
-        on_stack.discard(node)
+                visited.add(target)
+                on_stack.add(target)
+                stack.append((target, 0))
 
-    for identifier in identifiers:
-        if identifier not in visited:
-            visit(identifier)
     return back_edges
 
 
@@ -98,17 +113,26 @@ def compute_layers(
         predecessors[edge.target].append(edge.source)
         successors[edge.source].append(edge.target)
 
-    depth: Dict[str, int] = {}
+    depth: Dict[str, int] = {i: 0 for i in identifiers}
+    indegree: Dict[str, int] = {
+        i: len(predecessors[i]) for i in identifiers
+    }
+    queue = deque(i for i in identifiers if indegree[i] == 0)
+    visited_count = 0
 
-    def depth_of(node: str) -> int:
-        if node not in depth:
-            depth[node] = max(
-                (depth_of(p) + 1 for p in predecessors[node]), default=0
-            )
-        return depth[node]
+    while queue:
+        node = queue.popleft()
+        visited_count += 1
+        for target in successors[node]:
+            depth[target] = max(depth[target], depth[node] + 1)
+            indegree[target] -= 1
+            if indegree[target] == 0:
+                queue.append(target)
 
-    for identifier in identifiers:
-        depth_of(identifier)
+    if visited_count != len(identifiers):
+        # Defensive fallback for unexpected residual cycles.
+        for identifier in identifiers:
+            depth.setdefault(identifier, 0)
 
     layers: List[List[str]] = [[] for _ in range(max(depth.values(), default=-1) + 1)]
     for identifier in identifiers:
