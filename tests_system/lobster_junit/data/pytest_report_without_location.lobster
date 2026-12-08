@@ -12,12 +12,10 @@
       "just_global": [],
       "refs": [
         "req Pkg.Pop",
-        "req Pkg.Error",
-        "req Pkg.Stack@2"
+        "req Pkg.Error Pkg.Stack@2"
       ],
       "framework": "pytest",
       "kind": "test",
-      "text": ":Given: empty stack\n:When: pop called\n:Then: error",
       "status": "ok"
     },
     {
@@ -80,7 +78,6 @@
       ],
       "framework": "pytest",
       "kind": "test",
-      "text": ":Given: value\n:Then: positive",
       "status": "ok"
     },
     {
@@ -98,7 +95,6 @@
       ],
       "framework": "pytest",
       "kind": "test",
-      "text": ":Given: value\n:Then: positive",
       "status": "ok"
     },
     {

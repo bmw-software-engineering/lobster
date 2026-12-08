@@ -15,14 +15,11 @@
 # License along with this program. If not, see
 # <https://www.gnu.org/licenses/>.
 
-import re
 import xml.etree.ElementTree as ET
 from typing import List
 
 from lobster.common.items import Tracing_Tag
 from lobster.common.test_report.testreportreader import TestReportReader
-
-_REFERENCE_SEPARATOR = re.compile(r"[,\s]+")
 
 
 class JunitReportReader(TestReportReader):
@@ -56,12 +53,9 @@ class JunitReportReader(TestReportReader):
     def is_executed(self, testcase: ET.Element) -> bool:
         return all(child.tag != "skipped" for child in testcase)
 
-    def has_failed(self, testcase: ET.Element) -> bool:
-        return any(child.tag in ("failure", "error") for child in testcase)
-
     def references(self, value: str) -> List[Tracing_Tag]:
         return [
             Tracing_Tag.from_text("req", reference)
-            for reference in _REFERENCE_SEPARATOR.split(value)
-            if reference
+            for part in value.split(",")
+            if (reference := part.strip())
         ]

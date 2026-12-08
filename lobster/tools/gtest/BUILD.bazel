@@ -10,7 +10,6 @@ filegroup(
 py_library(
     name = "gtest",
     srcs = [
-        "givenwhenthen.py",
         "gtest.py",
     ],
     visibility = [

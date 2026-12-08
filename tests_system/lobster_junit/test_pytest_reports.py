@@ -24,13 +24,6 @@ from tests_system.lobster_junit.lobster_junit_asserter import (
 )
 
 
-def warning(location: str, uid: str) -> str:
-    return (
-        f"{location}: lobster warning: test {uid} records "
-        "Given/When/Then properties, ignoring its name\n"
-    )
-
-
 class PytestReportsTest(LobsterJunitSystemTestCaseBase):
     def setUp(self):
         super().setUp()
@@ -45,60 +38,38 @@ class PytestReportsTest(LobsterJunitSystemTestCaseBase):
         return Asserter(self, completed_process, self._test_runner)
 
     def test_pytest_report_items(self):
-        """Test the items of a pytest report with derived Given/When/Then."""
+        """Test the items of a pytest report."""
         # lobster-trace: junit_req.One_Item_Per_Test_Case
         # lobster-trace: junit_req.Item_Tag
         # lobster-trace: junit_req.Item_Framework
         # lobster-trace: junit_req.Item_Status
         # lobster-trace: junit_req.Item_References
         # lobster-trace: junit_req.Item_Location
-        # lobster-trace: junit_req.Spec_Derived_From_Test_Name
-        # lobster-trace: junit_req.Warning_If_Properties_And_Test_Name_Given
+        # lobster-trace: junit_req.Item_Text_From_Properties
+        # lobster-trace: UseCases.Junit_Status_From_Report
+        # lobster-trace: UseCases.Junit_Data_From_Report
         # GIVEN a pytest report (junit_family=xunit1) with passed, failed,
         # errored, skipped and parametrized tests, tests in a class, tests
         # following the Given/When/Then naming convention, and one test which
         # records a Given property
-        # AND the option to derive the specification from the name
-        self._test_runner.cmd_args.derive_gwt_from_test_name = True
-
         # WHEN the tool is run
-        asserter = self._run("pytest_report.xml", "pytest_report.lobster")
+        asserter = self._run(
+            "pytest_report.xml", "pytest_report.lobster"
+        )
 
         # THEN there is one item per test case with the expected tag, framework,
         # status, references, 1-based location and text
-        # AND a warning for the test which records a Given property
-        asserter.assertStdErrText(
-            warning("test_stack.py:28", "test_stack:test_GivenRecorded_ExpectWarning")
-        )
-        asserter.assertStdOutNumAndFile(8, "pytest_report.lobster")
-        asserter.assertExitCode(0)
-        asserter.assertOutputFiles()
-
-    def test_pytest_report_items_without_option(self):
-        """Test that without the option only recorded properties form the text."""
-        # lobster-trace: junit_req.Item_Text_From_Properties
-        # GIVEN the same pytest report
-        # AND no option to derive the specification from the name
-
-        # WHEN the tool is run
-        asserter = self._run(
-            "pytest_report.xml", "pytest_report_without_option.lobster"
-        )
-
-        # THEN the item texts contain only the recorded properties
         asserter.assertNoStdErrText()
-        asserter.assertStdOutNumAndFile(8, "pytest_report_without_option.lobster")
+        asserter.assertStdOutNumAndFile(8, "pytest_report.lobster")
         asserter.assertExitCode(0)
         asserter.assertOutputFiles()
 
     def test_pytest_report_without_file_and_line(self):
         """Test items of a pytest report which has no file and line attributes."""
         # lobster-trace: junit_req.Item_Location
-        # lobster-trace: junit_req.Warning_If_Properties_And_Test_Name_Given
+        # lobster-trace: UseCases.Junit_Data_From_Report
         # GIVEN a pytest report written with pytest's default junit_family
         # (xunit2), which has no file and line attributes
-        # AND the option to derive the specification from the name
-        self._test_runner.cmd_args.derive_gwt_from_test_name = True
 
         # WHEN the tool is run
         asserter = self._run(
@@ -107,12 +78,7 @@ class PytestReportsTest(LobsterJunitSystemTestCaseBase):
         )
 
         # THEN the items have an unknown location
-        # AND the warning names the unknown location
-        asserter.assertStdErrText(
-            warning(
-                "<unknown location>", "test_stack:test_GivenRecorded_ExpectWarning"
-            )
-        )
+        asserter.assertNoStdErrText()
         asserter.assertStdOutNumAndFile(8, "pytest_report_without_location.lobster")
         asserter.assertExitCode(0)
         asserter.assertOutputFiles()

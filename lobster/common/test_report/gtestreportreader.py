@@ -25,7 +25,9 @@ class GtestReportReader(TestReportReader):
     """Reads GoogleTest XML reports (``--gtest_output=xml``).
 
     The test cases of a GoogleTest report carry a ``status`` attribute, by which
-    a GoogleTest report is told apart from other JUnit XML reports. The unique
+    a GoogleTest report is told apart from other JUnit XML reports. The report
+    which Bazel generates for a crashed test also has this attribute, but is not
+    a GoogleTest report: it contains the Bazel test log. The unique
     name of a test case is ``<suite>:<test>``.
     """
 
@@ -34,8 +36,13 @@ class GtestReportReader(TestReportReader):
 
     @classmethod
     def accepts(cls, root: ET.Element) -> bool:
-        return root.tag == "testsuites" and any(
-            "status" in testcase.attrib for testcase in root.iter("testcase")
+        return (
+            root.tag == "testsuites" and
+            any("status" in testcase.attrib for testcase in root.iter("testcase")) and
+            not any(
+                (element.text or "").lstrip().startswith("Generated test.log (")
+                for element in root.iter("system-out")
+            )
         )
 
     def suites(self, root: ET.Element) -> Iterator[ET.Element]:
@@ -47,4 +54,8 @@ class GtestReportReader(TestReportReader):
         return f"{suite.attrib['name']}:{testcase.attrib['name']}"
 
     def is_executed(self, testcase: ET.Element) -> bool:
-        return testcase.attrib["status"] == "run"
+        return (
+            testcase.attrib["status"] == "run" and
+            testcase.attrib.get("result") != "skipped" and
+            testcase.find("skipped") is None
+        )

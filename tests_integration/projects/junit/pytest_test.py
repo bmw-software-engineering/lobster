@@ -15,8 +15,19 @@
 # License along with this program. If not, see
 # <https://www.gnu.org/licenses/>.
 
-"""Re-export of GivenWhenThen, which moved to lobster.common.test_report."""
+import os
 
-from lobster.common.test_report.givenwhenthen import GivenWhenThen
+import pytest
 
-__all__ = ["GivenWhenThen"]
+
+def test_pytest_record_property(record_property):
+    record_property("lobster-tracing", "stack.pytest")
+    assert True
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([
+        __file__,
+        "-o", "junit_family=xunit1",
+        f"--junitxml={os.environ['XML_OUTPUT_FILE']}",
+    ]))

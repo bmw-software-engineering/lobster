@@ -59,13 +59,6 @@ class TestReportTool(MetaDataToolBase):
             metavar="FILE|DIR",
         )
         self._argument_parser.add_argument("--out", default=None)
-        self._argument_parser.add_argument(
-            "--derive-gwt-from-test-name",
-            action="store_true",
-            help="derive the Given, When and Then parts of the item text "
-            "from the test name, unless the test records one of them "
-            "itself",
-        )
 
     @staticmethod
     def _is_xml_file(filename: str) -> bool:
@@ -125,12 +118,19 @@ class TestReportTool(MetaDataToolBase):
         c_files_rel, file_list = self._collect_input_files(options)
 
         items: List[Activity] = []
-        for filename in file_list:
-            root = ET.parse(filename).getroot()
+        for filename in sorted(file_list):
+            try:
+                root = ET.parse(filename).getroot()
+            except ET.ParseError as error:
+                print(
+                    f"{filename}: lobster error: invalid XML: {error}",
+                    file=sys.stderr,
+                )
+                return 1
             reader = self._select_reader(root)
             if reader is None:
                 continue
-            items += reader(options.derive_gwt_from_test_name, c_files_rel).read(root)
+            items += reader(source_files=c_files_rel).read(root)
 
         if options.out:
             ensure_output_directory(options.out)

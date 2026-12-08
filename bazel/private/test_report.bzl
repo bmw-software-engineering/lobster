@@ -3,7 +3,9 @@ Generates the XML report of a test target, for any test framework.
 
 The test is run as part of the build, and the generated XML report is made
 available as a build output. The test runs with its runfiles and the
-environment of its target (attribute "env"). It is given no command line
+environment of its target (attribute "env"). Environment variables which the
+target inherits from the host (attribute "env_inherit") are not supported, and
+the rule fails for such a target. The test is given no command line
 arguments; instead, the location of the report is passed in the environment,
 following the protocol of "bazel test":
 
@@ -23,6 +25,8 @@ def _test_report_subrule_impl(ctx, name, test):
 
     env = {}
     if RunEnvironmentInfo in test:
+        if test[RunEnvironmentInfo].inherited_environment:
+            fail("test_report does not support inherited test environment variables for {}".format(test.label))
         env.update(test[RunEnvironmentInfo].environment)
     env.update({
         "GTEST_BRIEF": "1",

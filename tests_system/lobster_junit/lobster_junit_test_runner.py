@@ -26,15 +26,12 @@ from lobster.tools.junit.junit import main
 class CmdArgs:
     files: List[str] = field(default_factory=list)
     out: Optional[str] = None
-    derive_gwt_from_test_name: bool = False
 
     def as_list(self) -> List[str]:
         """Returns the command line arguments as a list"""
         cmd_args = list(self.files)
         if self.out:
             cmd_args.extend(["--out", self.out])
-        if self.derive_gwt_from_test_name:
-            cmd_args.append("--derive-gwt-from-test-name")
         return cmd_args
 
 

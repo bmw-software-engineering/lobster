@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="AllTests">
+  <testsuite name="Stack">
+    <testcase name="passes" status="run" file="stack.cpp" line="12">
+      <properties>
+        <property name="lobster-tracing" value="stack.first, stack.second"/>
+        <property name="given" value="an empty stack"/>
+      </properties>
+    </testcase>
+    <testcase name="fails" status="run"><failure message="failed"/></testcase>
+    <testcase name="errors" status="run"><error message="error"/></testcase>
+    <testcase name="skipped" status="run" result="skipped"><skipped/></testcase>
+    <testcase name="disabled" status="notrun"/>
+  </testsuite>
+</testsuites>

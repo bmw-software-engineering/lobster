@@ -105,10 +105,9 @@ class JunitReportReaderTest(unittest.TestCase):
                 self.assertEqual(reader.is_executed(testcase), executed)
                 self.assertEqual(reader.has_failed(testcase), failed)
 
-    def test_references_split_at_commas_and_whitespace(self):
-        """Test that references are split at commas and whitespace."""
-        # lobster-trace: junit_req.Junit_References_Split_At_Commas_And_Whitespace
-        # GIVEN a lobster-tracing value with commas, whitespace and a version
+    def test_references_split_at_commas(self):
+        """Test that whitespace inside references is preserved."""
+        # lobster-trace: junit_req.Junit_References_Split_At_Commas
         value = " Pkg.First,Pkg.Second  Pkg.Third@2,, "
 
         # WHEN the references are requested
@@ -117,7 +116,7 @@ class JunitReportReaderTest(unittest.TestCase):
         # THEN there is one versioned tag per non-empty part
         self.assertEqual(
             [str(reference) for reference in references],
-            ["req Pkg.First", "req Pkg.Second", "req Pkg.Third@2"],
+            ["req Pkg.First", "req Pkg.Second  Pkg.Third@2"],
         )
 
 

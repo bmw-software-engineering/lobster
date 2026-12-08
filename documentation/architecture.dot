@@ -19,6 +19,10 @@ googletest -> gtest_log;
 
 lobster_gtest;
 gtest_log -> lobster_gtest;
+lobster_junit;
+gtest_log -> lobster_junit;
+junit_log [shape=none, label="JUnit XML"];
+junit_log -> lobster_junit;
 
 
 m_sources [shape=none, label=".slx/.m"];
@@ -54,6 +58,7 @@ lobster_trlc -> lobster_report [label=".lobster"];
 lobster_codebeamer -> lobster_report [label=".lobster"];
 lobster_python -> lobster_report [label=".lobster"];
 lobster_gtest -> lobster_report [label=".lobster"];
+lobster_junit -> lobster_report [label=".lobster"];
 
 report_lobster [shape=none, label="report.lobster"];
 lobster_report -> report_lobster;

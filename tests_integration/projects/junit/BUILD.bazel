@@ -1,5 +1,7 @@
 load("@rules_python//python:defs.bzl", "py_test")
 load("//:lobster.bzl", "lobster_junit", "test_report")
+load("//:requirements.bzl", "requirement")
+load(":inherited_environment_test.bzl", "inherited_environment_rejected_test")
 
 # Tests of two frameworks: googletest, and a Python test which writes a JUnit
 # XML report itself, like pytest does.
@@ -16,6 +18,32 @@ py_test(
     env = {"TARGET_ENVIRONMENT": "from target env"},
 )
 
+py_test(
+    name = "pytest_test",
+    srcs = ["pytest_test.py"],
+    deps = [requirement("pytest")],
+)
+
+py_test(
+    name = "inherited_environment_test",
+    srcs = ["junit_writing_test.py"],
+    env_inherit = ["HOME"],
+    main = "junit_writing_test.py",
+    tags = ["manual"],
+)
+
+test_report(
+    name = "inherited_environment_report",
+    testonly = True,
+    tags = ["manual"],
+    test = ":inherited_environment_test",
+)
+
+inherited_environment_rejected_test(
+    name = "inherited_environment_rejected",
+    target_under_test = ":inherited_environment_report",
+)
+
 test_report(
     name = "gtest_report",
     testonly = True,
@@ -28,13 +56,19 @@ test_report(
     test = ":junit_writing_test",
 )
 
+test_report(
+    name = "pytest_report",
+    testonly = True,
+    test = ":pytest_test",
+)
+
 lobster_junit(
     name = "tests",
     testonly = True,
-    derive_gwt_from_test_name = True,
     tests = [
         ":gtest_report",
         ":python_report",
+        ":pytest_report",
     ],
 )
 

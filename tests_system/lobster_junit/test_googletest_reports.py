@@ -47,15 +47,13 @@ def items(path: Path) -> list:
 class GoogleTestReportsTest(LobsterJunitSystemTestCaseBase):
     def _compare_with_lobster_gtest_tool(self, report: str):
         # GIVEN a GoogleTest report
-        # AND the option to derive the specification from the name
         test_runner = self.create_test_runner()
         test_runner.declare_input_file(self._data_directory / report)
         test_runner.cmd_args.files = [report]
         test_runner.cmd_args.out = "junit.lobster"
-        test_runner.cmd_args.derive_gwt_from_test_name = True
         gtest_runner = LobsterGtestRunner(
             self.create_temp_dir(prefix="test-lobster_gtest-"),
-            [report, "--out", "gtest.lobster", "--derive-gwt-from-test-name"],
+            [report, "--out", "gtest.lobster"],
         )
         gtest_runner.declare_input_file(self._data_directory / report)
 
@@ -75,12 +73,14 @@ class GoogleTestReportsTest(LobsterJunitSystemTestCaseBase):
     def test_googletest_report_items_equal_lobster_gtest(self):
         """Test that GoogleTest reports give the same items as lobster-gtest."""
         # lobster-trace: junit_req.GoogleTest_Report_Items
-        self._compare_with_lobster_gtest_tool("conventional_names.xml")
+        # lobster-trace: UseCases.Junit_Data_From_Report
+        self._compare_with_lobster_gtest_tool("googletest_report.xml")
 
-    def test_googletest_report_warnings_equal_lobster_gtest(self):
-        """Test that GoogleTest reports give the same warnings as lobster-gtest."""
+    def test_googletest_report_with_properties_equal_lobster_gtest(self):
+        """Test that GoogleTest reports with properties give the same items."""
         # lobster-trace: junit_req.GoogleTest_Report_Items
-        self._compare_with_lobster_gtest_tool("record_properties.xml")
+        # lobster-trace: UseCases.Junit_Data_From_Report
+        self._compare_with_lobster_gtest_tool("googletest_report_with_properties.xml")
 
 
 if __name__ == "__main__":

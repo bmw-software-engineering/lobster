@@ -12,9 +12,11 @@ For GoogleTest reports, `lobster-junit` writes exactly the items which
 ## Adding tags to tests
 
 A test case links to requirements through the property `lobster-tracing`.
-Its value lists the requirements, separated by commas, whitespace or both.
-A requirement can be pinned to a version with `@<version>`, e.g.
-`math.gt@2`.
+Its value lists the requirements separated by commas. Whitespace around a
+requirement is removed; whitespace inside a requirement is kept, so a list
+separated by spaces is read as a single requirement. For pytest and generic
+JUnit reports, a requirement can be pinned to a version with `@<version>`,
+e.g. `math.gt@2`. GoogleTest retains the existing lobster-gtest behavior.
 
 In pytest, record the property with the `record_property` fixture:
 
@@ -52,7 +54,8 @@ which are searched for `*.xml` files:
 $ lobster-junit pytest_report.xml gtest_report.xml --out tests.lobster
 ```
 
-XML files which are not test reports are ignored.
+Well-formed XML files which are not test reports are ignored. Malformed XML
+causes an error naming the file.
 
 ## Bazel
 
@@ -64,6 +67,11 @@ Load the rules from `@lobster//:lobster.bzl`:
   `XML_OUTPUT_FILE`, as under `bazel test`. googletest reads it by itself, a
   pytest test passes `--junitxml=$XML_OUTPUT_FILE` to `pytest.main()`. The test
   runs with its runfiles and the environment of its target (attribute `env`).
+  This is a build action, not `bazel test`: the working directory is the
+  execution root, Bazel test environment variables are not provided, targets
+  requiring inherited test environment variables are rejected, and nonzero
+  test exits fail the build.
+  The target must be executable on the execution platform.
 * `lobster_junit` runs `lobster-junit` on the reports.
 
 ```starlark
@@ -84,7 +92,6 @@ test_report(
 lobster_junit(
     name = "tests",
     testonly = True,
-    derive_gwt_from_test_name = True,
     tests = [":cc_report", ":py_report"],
 )
 ```
@@ -97,8 +104,8 @@ and `subrule_lobster_junit`. A working example is the integration test project
 
 | Dialect | Detected by | Item tag | Framework |
 | --- | --- | --- | --- |
-| GoogleTest | root `<testsuites>` and a `<testcase>` with attribute `status` | `gtest <suite>:<test>` | `GoogleTest` |
-| pytest | root `<testsuites>`/`<testsuite>` whose name starts with `pytest` | `junit <classname>:<name>` | `pytest` |
+| GoogleTest | root `<testsuites>` and a `<testcase>` with attribute `status`, excluding Bazel-generated test logs | `gtest <suite>:<test>` | `GoogleTest` |
+| pytest | root name starts with `pytest`, or unnamed `<testsuites>` with one child `<testsuite name="pytest">` | `junit <classname>:<name>` | `pytest` |
 | JUnit | any other root `<testsuites>`/`<testsuite>` | `junit <classname>:<name>` | `JUnit` |
 
 For pytest and JUnit reports:
@@ -109,28 +116,12 @@ For pytest and JUnit reports:
   for one with a `<failure>` or `<error>` element, and `ok` otherwise.
 * pytest reports the 0-based line of a test function; `lobster-junit` writes
   the 1-based line.
-
-## Deriving Given/When/Then from test names
-
-With `--derive-gwt-from-test-name`, Given, When and Then are derived from test
-names which follow the convention described for
-[lobster-gtest](manual-lobster_gtest.md#deriving-givenwhenthen-from-test-names).
-For pytest, `test` serves as the prefix, and the parameters of a parametrized
-test are ignored:
-
-```python
-@pytest.mark.parametrize("value", [1, 2])
-def test_GivenValue_ExpectPositive(value, record_property):
-    record_property("lobster-tracing", "math.positive")
-    assert value > 0
-```
-
-adds `:Given: value` and `:Then: positive` to the items of both
-`test_GivenValue_ExpectPositive[1]` and `test_GivenValue_ExpectPositive[2]`.
+* Older pytest reports with a custom `junit_suite_name` cannot be distinguished
+  from generic JUnit reports and are treated as JUnit.
 
 ## Notes & Caveats
 
-* `lobster-junit` extracts data from executed tests. A test which is not run
-  does not appear in the report.
+* Tests absent from the report cannot be extracted. Skipped tests present in
+  the report, including pytest xfail results, are marked `not run`.
 * A `lobster-tracing` property recorded several times adds all its
   requirements. For every other property, the last value is used.

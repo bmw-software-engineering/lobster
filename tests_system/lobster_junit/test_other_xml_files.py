@@ -28,6 +28,7 @@ class OtherXmlFilesTest(LobsterJunitSystemTestCaseBase):
     def test_other_xml_file_is_ignored(self):
         """Test that an XML file which is not a test report is ignored."""
         # lobster-trace: junit_req.Other_Xml_Files_Ignored
+        # lobster-trace: UseCases.Junit_Data_From_Report
         # GIVEN an XML file whose root element is neither testsuites nor testsuite
         test_runner = self.create_test_runner()
         test_runner.declare_input_file(self._data_directory / "other.xml")

@@ -1,12 +1,10 @@
 load("//bazel:providers.bzl", "LobsterProvider")
 
-def _lobster_gtest_subrule_impl(ctx, tests, _lobster_gtest, *, derive_gwt_from_test_name = False):
+def _lobster_gtest_subrule_impl(ctx, tests, _lobster_gtest):
     lobster_gtest_trace = ctx.actions.declare_file(ctx.label.name + ".lobster")
 
     args = ctx.actions.args()
     args.add_all(["--out", lobster_gtest_trace.path])
-    if derive_gwt_from_test_name:
-        args.add("--derive-gwt-from-test-name")
     args.add(".")
 
     ctx.actions.run(
@@ -14,6 +12,7 @@ def _lobster_gtest_subrule_impl(ctx, tests, _lobster_gtest, *, derive_gwt_from_t
         inputs = tests,
         outputs = [lobster_gtest_trace],
         arguments = [args],
+        mnemonic = "LobsterGtest",
         progress_message = "lobster-gtest {}".format(lobster_gtest_trace.path),
     )
 
@@ -34,10 +33,7 @@ subrule_lobster_gtest = subrule(
 )
 
 def _lobster_gtest(ctx):
-    lobster_gtest_trace, lobster_provider = subrule_lobster_gtest(
-        ctx.files.tests,
-        derive_gwt_from_test_name = ctx.attr.derive_gwt_from_test_name,
-    )
+    lobster_gtest_trace, lobster_provider = subrule_lobster_gtest(ctx.files.tests)
     return [DefaultInfo(files = depset([lobster_gtest_trace])), lobster_provider]
 
 lobster_gtest = rule(
@@ -46,11 +42,6 @@ lobster_gtest = rule(
         "tests": attr.label_list(
             allow_empty = False,
             mandatory = True,
-        ),
-        "derive_gwt_from_test_name": attr.bool(
-            default = False,
-            doc = "Derive the Given, When and Then parts from the test names, " +
-                  "unless a test records one of them itself.",
         ),
     },
     subrules = [subrule_lobster_gtest],

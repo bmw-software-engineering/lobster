@@ -15,14 +15,12 @@
 # License along with this program. If not, see
 # <https://www.gnu.org/licenses/>.
 
-import sys
 import xml.etree.ElementTree as ET
 from abc import ABC, abstractmethod
-from typing import ClassVar, Dict, Iterable, List, Optional, Set, Tuple
+from typing import ClassVar, Dict, Iterable, List, Optional, Set
 
 from lobster.common.items import Activity, Tracing_Tag
 from lobster.common.location import File_Reference, Location, Void_Reference
-from lobster.common.test_report.givenwhenthen import GivenWhenThen
 from lobster.common.test_report.testcasedata import TestCaseData
 
 
@@ -34,8 +32,7 @@ class TestReportReader(ABC):
     every dialect, implemented once in the template method ``read``. The steps
     which differ between dialects are hooks that subclasses implement:
     ``accepts``, ``suites``, ``uid`` and ``is_executed`` (abstract), and
-    ``testcases``, ``has_failed``, ``source_line``, ``test_name_for_spec`` and
-    ``references`` (with defaults).
+    ``testcases``, ``has_failed``, ``source_line`` and ``references`` (with defaults).
     """
 
     namespace: ClassVar[str]
@@ -46,17 +43,13 @@ class TestReportReader(ABC):
 
     def __init__(
         self,
-        derive_gwt_from_test_name: bool = False,
         source_files: Optional[Dict[str, Set[str]]] = None,
     ) -> None:
         """Constructor
 
-        :param derive_gwt_from_test_name: whether to derive the Given, When and
-            Then parts of the item text from the test name
         :param source_files: source files found next to the reports, by file
             name, used to resolve the file name of a test case to its path
         """
-        self._derive_gwt_from_test_name = derive_gwt_from_test_name
         self._source_files = source_files or {}
 
     # Hooks -------------------------------------------------------------------
@@ -84,17 +77,13 @@ class TestReportReader(ABC):
 
     def has_failed(self, testcase: ET.Element) -> bool:
         """Returns whether an executed test case failed."""
-        return any(child.tag == "failure" for child in testcase)
+        return any(child.tag in ("failure", "error") for child in testcase)
 
     def source_line(self, testcase: ET.Element) -> Optional[int]:
         """Returns the line of the test case reported by the test framework."""
         if "line" in testcase.attrib:
             return int(testcase.attrib["line"])
         return None
-
-    def test_name_for_spec(self, testcase: ET.Element) -> str:
-        """Returns the test name from which Given, When and Then are derived."""
-        return testcase.attrib["name"]
 
     def references(self, value: str) -> List[Tracing_Tag]:
         """Returns the requirements named by a ``lobster-tracing`` property."""
@@ -115,7 +104,9 @@ class TestReportReader(ABC):
         status = self._status(testcase)
         data = self._parse_testcase(testcase)
         location = self._resolve_source(data.source_file, data.source_line)
-        properties = self._text_properties(testcase, data, uid, location)
+        properties = [
+            (name.capitalize(), value) for name, value in data.properties.items()
+        ]
 
         item = Activity(
             tag=Tracing_Tag(self.namespace, uid),
@@ -167,27 +158,3 @@ class TestReportReader(ABC):
         if source_file is None:
             return Void_Reference()
         return File_Reference(filename=source_file, line=source_line)
-
-    def _text_properties(
-        self,
-        testcase: ET.Element,
-        data: TestCaseData,
-        uid: str,
-        location: Location,
-    ) -> List[Tuple[str, str]]:
-        properties = [
-            (name.capitalize(), value) for name, value in data.properties.items()
-        ]
-        spec = (
-            GivenWhenThen.from_test_name(self.test_name_for_spec(testcase))
-            if self._derive_gwt_from_test_name
-            else GivenWhenThen()
-        )
-        if spec.conflicts_with(properties):
-            print(
-                f"{location.to_string()}: lobster warning: test {uid} records "
-                f"Given/When/Then properties, ignoring its name",
-                file=sys.stderr,
-            )
-            return properties
-        return spec.merge_into(properties)

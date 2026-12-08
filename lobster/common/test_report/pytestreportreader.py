@@ -24,22 +24,23 @@ from lobster.common.test_report.junitreportreader import JunitReportReader
 class PytestReportReader(JunitReportReader):
     """Reads JUnit XML reports written by pytest (``--junitxml``).
 
-    pytest names the root element ``pytest tests`` (``pytest`` before pytest
-    5.1), reports the 0-based line of a test function, and appends the parameters
-    of a parametrized test to its name as ``[<parameters>]``.
+    pytest reports the 0-based line of a test function.
     """
 
     framework = "pytest"
 
     @classmethod
     def accepts(cls, root: ET.Element) -> bool:
-        return super().accepts(root) and root.attrib.get("name", "").startswith(
-            "pytest"
+        return super().accepts(root) and (
+            root.attrib.get("name", "").startswith("pytest") or (
+                root.tag == "testsuites" and
+                "name" not in root.attrib and
+                len(root) == 1 and
+                root[0].tag == "testsuite" and
+                root[0].attrib.get("name") == "pytest"
+            )
         )
 
     def source_line(self, testcase: ET.Element) -> Optional[int]:
         line = super().source_line(testcase)
         return None if line is None else line + 1
-
-    def test_name_for_spec(self, testcase: ET.Element) -> str:
-        return super().test_name_for_spec(testcase).split("[", 1)[0]

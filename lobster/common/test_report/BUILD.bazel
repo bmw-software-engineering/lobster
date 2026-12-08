@@ -4,7 +4,6 @@ py_library(
     name = "test_report",
     srcs = [
         "__init__.py",
-        "givenwhenthen.py",
         "gtestreportreader.py",
         "junitreportreader.py",
         "pytestreportreader.py",

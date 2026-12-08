@@ -404,17 +404,6 @@ req.UseCase Codebeamer_Baseline_Query {
     ]
 }
 
-req.UseCase GTest_Spec_From_Test_Name {
-    description = '''
-        As a test engineer I want lobster-gtest to derive the Given, When and
-        Then specification of a test from its name, so that tests following a
-        naming convention do not need a RecordProperty call for each part.
-    '''
-    affected_tools = [
-        req.Tools.lobster_gtest,
-    ]
-}
-
 req.UseCase Trace_Tests_From_JUnit_Reports {
     description = '''
         As a test engineer I want to trace the test cases of every test framework

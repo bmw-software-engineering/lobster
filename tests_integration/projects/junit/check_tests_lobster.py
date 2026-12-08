@@ -29,33 +29,37 @@ class TestsLobsterTest(unittest.TestCase):
         with open(LOBSTER_FILE, encoding="UTF-8") as lobster_file:
             items = {item["tag"]: item for item in json.load(lobster_file)["data"]}
 
-        self.assertEqual(
-            sorted(items),
-            [
-                "gtest Stack:GivenEmptyStack_ExpectSizeZero",
-                "junit junit_writing_test.RunfilesTest:"
-                "test_GivenRunfiles_ExpectDataFileReadable",
-            ],
-        )
-
-        gtest_item = items["gtest Stack:GivenEmptyStack_ExpectSizeZero"]
-        self.assertEqual(gtest_item["status"], "ok")
-        self.assertEqual(gtest_item["refs"], ["req stack.size"])
-        self.assertEqual(gtest_item["text"], ":Given: empty stack\n:Then: size zero")
-
-        python_item = items[
+        gtest_tag = "gtest Stack:GivenEmptyStack_ExpectSizeZero"
+        python_tag = (
             "junit junit_writing_test.RunfilesTest:"
             "test_GivenRunfiles_ExpectDataFileReadable"
-        ]
+        )
+        pytest_tags = sorted(set(items) - {gtest_tag, python_tag})
+        self.assertEqual(len(pytest_tags), 1)
+        self.assertRegex(
+            pytest_tags[0], r"^junit \S*pytest_test:test_pytest_record_property$"
+        )
+
+        gtest_item = items[gtest_tag]
+        self.assertEqual(gtest_item["status"], "ok")
+        self.assertEqual(gtest_item["refs"], ["req stack.size"])
+        self.assertEqual(
+            gtest_item["text"],
+            ":Given: an empty stack\n:Test-spec: //stack:spec",
+        )
+
+        python_item = items[python_tag]
         self.assertEqual(python_item["status"], "ok")
         self.assertEqual(python_item["framework"], "JUnit")
         self.assertEqual(python_item["refs"], ["req stack.runfiles"])
         self.assertEqual(
             python_item["text"],
-            ":Environment: from target env\n"
-            ":Given: runfiles\n"
-            ":Then: data file readable",
+            ":Environment: from target env",
         )
+        pytest_item = items[pytest_tags[0]]
+        self.assertEqual(pytest_item["framework"], "pytest")
+        self.assertEqual(pytest_item["status"], "ok")
+        self.assertEqual(pytest_item["refs"], ["req stack.pytest"])
 
 
 if __name__ == "__main__":

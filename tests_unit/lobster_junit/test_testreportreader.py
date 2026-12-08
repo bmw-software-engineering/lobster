@@ -15,8 +15,6 @@
 # License along with this program. If not, see
 # <https://www.gnu.org/licenses/>.
 
-import contextlib
-import io
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -57,35 +55,6 @@ class TestReportReaderTest(unittest.TestCase):
         )
         self.assertEqual((item.location.filename, item.location.line), ("c.py", 3))
         self.assertEqual(item.text, ":Owner: second owner")
-
-
-    def test_read_keeps_properties_and_warns_if_name_conflicts(self):
-        """Test that recorded Given/When/Then properties win over the test name."""
-        # lobster-trace: junit_req.Read_Keeps_Properties_And_Warns_On_Conflict
-        # GIVEN a test case named by the Given/When/Then convention which records
-        # a Given property
-        # AND a reader which derives Given, When and Then from test names
-        root = ET.fromstring(
-            '<testsuite name="suite">'
-            '<testcase classname="pkg" name="GivenA_ExpectB" file="a.py" line="7">'
-            '<properties><property name="given" value="recorded"/></properties>'
-            "</testcase>"
-            "</testsuite>"
-        )
-        stderr = io.StringIO()
-
-        # WHEN the report is read
-        with contextlib.redirect_stderr(stderr):
-            [item] = JunitReportReader(derive_gwt_from_test_name=True).read(root)
-
-        # THEN the text is the recorded property only
-        # AND a warning names the location and the uid of the test case
-        self.assertEqual(item.text, ":Given: recorded")
-        self.assertEqual(
-            stderr.getvalue(),
-            "a.py:7: lobster warning: test pkg:GivenA_ExpectB records "
-            "Given/When/Then properties, ignoring its name\n",
-        )
 
 
 if __name__ == "__main__":

@@ -15,6 +15,37 @@
   - Remove the `--dot` option and `dot_path` API parameter.
   - Clearly mark the tracing policy visualization as not qualified for safety-related use.
 
+* `lobster-junit`: New tool, released in the new package
+  `bmw-lobster-tool-junit`. It extracts tracing tags from JUnit XML test
+  reports of any test framework, for example pytest, and from GoogleTest
+  reports, detecting the dialect of every report. For GoogleTest reports it
+  writes the same items as `lobster-gtest`. The reports are read in sorted
+  order, and an XML file which is not well-formed is reported with its filename
+  and fails the tool.
+
+* Bazel: New rules `test_report` and `lobster_junit`, and subrules
+  `subrule_test_report` and `subrule_lobster_junit`. `test_report` runs a test
+  of any framework with its runfiles and passes the location of its XML report
+  in the environment (`XML_OUTPUT_FILE`, `GTEST_OUTPUT`) instead of as command
+  line arguments, so that e.g. `py_test` targets can be traced. It fails for a
+  test which inherits environment variables (`env_inherit`). The existing
+  rules `gtest_report` and `lobster_gtest` are unchanged, except that the
+  action of `lobster_gtest` has the mnemonic `LobsterGtest`.
+
+* `lobster-gtest`:
+  - XML files in which no test case has a `status` attribute, e.g. JUnit XML
+    reports of pytest, are now ignored instead of aborting the tool with a
+    `KeyError`. The output for GoogleTest reports is unchanged.
+  - The XML report which Bazel generates for a test that crashed or did not
+    write a report (it contains the Bazel test log) is now ignored. Previously
+    its test case was reported with the status `ok`, although the test had
+    failed.
+  - A skipped test (`result="skipped"` or a `skipped` element) now has the
+    status `not run` instead of `ok`, and a test with an `error` element now has
+    the status `fail` instead of `ok`.
+  - The XML files are read in sorted order, and an XML file which is not
+    well-formed is reported with its filename and fails the tool.
+
 ### 1.1.1
 
 * Documentation:
@@ -25,34 +56,6 @@
 
 * Created the initial LOBSTER Safety Manual as a baseline safety guidance document.
   It will be updated and refined as needed.
-
-* `lobster-gtest`:
-  - Added `--derive-gwt-from-test-name` command line option. Test names of the
-    form `[<Prefix>_]Given<X>[_When<Y>]_(Expect|Then)<Z>` (CamelCase parts) add
-    the record properties `Given`, `When` and `Then` to the item text, e.g.
-    `GivenEmptyStack_WhenPopCalled_ExpectError` gives `:Given: empty stack`.
-    If the test sets any of these record properties itself (non-blank), then
-    nothing is derived from its name and a warning is printed to stderr.
-  - The Bazel rule `lobster_gtest` has the new optional attribute
-    `derive_gwt_from_test_name`. The subrule `subrule_lobster_gtest` has the new
-    optional keyword parameter `derive_gwt_from_test_name`.
-  - XML files in which no test case has a `status` attribute, e.g. JUnit XML
-    reports of pytest, are now ignored instead of aborting the tool with a
-    `KeyError`. The output for GoogleTest reports is unchanged.
-
-* `lobster-junit`: New tool, released in the new package `bmw-lobster-tool-junit`.
-  It extracts tracing tags from JUnit XML test reports of any test framework,
-  for example pytest, and from GoogleTest reports, detecting the dialect of
-  every report. For GoogleTest reports it writes the same items as
-  `lobster-gtest`. It supports `--derive-gwt-from-test-name` like
-  `lobster-gtest`; for pytest, the parameters of parametrized tests are ignored.
-
-* Bazel: New rules `test_report` and `lobster_junit`, and subrules
-  `subrule_test_report` and `subrule_lobster_junit`. `test_report` runs a test
-  of any framework with its runfiles and passes the location of its XML report
-  in the environment (`XML_OUTPUT_FILE`, `GTEST_OUTPUT`) instead of as command
-  line arguments, so that e.g. `py_test` targets can be traced. The existing
-  rules `gtest_report` and `lobster_gtest` are unchanged.
 
 * `Python support`: Drop support for Python versions below 3.10.
 

@@ -28,6 +28,7 @@ class ReportsWithoutTestCaseStatusTest(LobsterGtestSystemTestCaseBase):
     def test_reports_of_other_frameworks_are_ignored(self):
         """Test that JUnit XML reports of other test frameworks are ignored."""
         # lobster-trace: gtest_req.Reports_Without_Test_Case_Status_Ignored
+        # lobster-trace: UseCases.Gtest_Data_From_Report
         # GIVEN a pytest report and a JUnit report, in which no test case has a
         # status attribute
         test_runner = self.create_test_runner()

@@ -15,7 +15,6 @@
       ],
       "framework": "JUnit",
       "kind": "test",
-      "text": ":Given: empty stack\n:Then: size zero",
       "status": "ok"
     },
     {
