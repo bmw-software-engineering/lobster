@@ -651,8 +651,8 @@ trio-websocket==0.12.2 \
     --hash=sha256:22c72c436f3d1e264d0910a3951934798dcc5b00ae56fc4ee079d46c7cf20fae \
     --hash=sha256:df605665f1db533f4a386c94525870851096a223adcb97f72a07e8b4beba45b6
     # via selenium
-trlc==3.1.2 \
-    --hash=sha256:e6f803ea9f60aa33eb5683ecc44cb9445011bbacc0bd0efc40d8f2305f727296
+trlc==4.0.0 \
+    --hash=sha256:61b1e3e3b7a8ae3e3a51c894a2e8f1ecc7dd547ad7d655ed9b537e16d38ce0cd
     # via -r requirements.txt
 typing-extensions==4.14.1 \
     --hash=sha256:38b39f4aeeab64884ce9f74c94263ef78f3c22467c8724005483154c26648d36 \
