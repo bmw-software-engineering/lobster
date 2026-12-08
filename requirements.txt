@@ -1,4 +1,4 @@
-trlc>=3.1.2
+trlc>=4.0.0
 requests>=2.31.0
 libcst>=1.1.0
 PyYAML>=6.0

@@ -4,6 +4,8 @@
 
 ### 1.1.2-dev
 
+* `trlc bazel dep`: update to trlc==4.0.0
+
 * `lobster-html-report`:
   - Render the tracing policy diagram without Graphviz or other external tools,
     using uniform white nodes with a shared coloured accent stripe.
