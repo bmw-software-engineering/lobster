@@ -2,7 +2,7 @@
 
 ## Changelog
 
-### 1.1.2-dev
+### 1.1.2
 
 * `lobster-html-report`:
   - Render the tracing policy diagram without Graphviz or other external tools,
