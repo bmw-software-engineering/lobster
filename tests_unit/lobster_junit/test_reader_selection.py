@@ -104,7 +104,7 @@ class ReaderSelectionTest(unittest.TestCase):
             with contextlib.redirect_stderr(stderr):
                 result = main([str(path)])
             self.assertEqual(result, 1)
-            self.assertIn(str(path), stderr.getvalue())
+            self.assertIn(str(path.resolve()), stderr.getvalue())
             self.assertIn("invalid XML", stderr.getvalue())
 
 
