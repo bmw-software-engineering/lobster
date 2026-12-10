@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 155" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 155" role="img" aria-labelledby="lobster-logo-title" aria-describedby="lobster-logo-description">
+  <title id="lobster-logo-title">LOBSTER logo</title>
+  <desc id="lobster-logo-description">The LOBSTER wordmark uses arrows for traceability relationships, interrupted strokes for traceability gaps, and eyes in the O to evoke a lobster.</desc>
   <rect width="660" height="155" fill="#fff"/>
   <defs>
     <marker id="arrowhead" markerWidth="13" markerHeight="16" refX="0" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse" viewBox="0 0 13 16">
