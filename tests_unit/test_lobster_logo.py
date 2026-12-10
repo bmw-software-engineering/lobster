@@ -34,3 +34,7 @@ class LobsterLogoTests(unittest.TestCase):
 
         # THEN parsing shall complete without raising an XML error.
         # This means the SVG file is well-formed XML.
+
+
+if __name__ == "__main__":
+    unittest.main()
