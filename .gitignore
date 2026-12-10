@@ -25,3 +25,6 @@ test_install_monolithic_venv
 
 # Tracing script output path
 tracing_out
+
+# Output path of "make docs"
+docs
