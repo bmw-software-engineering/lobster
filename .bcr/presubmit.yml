@@ -48,6 +48,8 @@ tasks:
       # warnings-as-errors; the rst_report tool / sphinx.ext.graphviz also need the
       # Graphviz "dot" binary, which is likewise absent from the BCR CI images.
       - "-@lobster//tests_integration/projects/sphinx_rst_report:test_sphinx_build"
+      # The browser UI test cannot start its pinned Chrome/ChromeDriver in BCR CI.
+      - "-@lobster//tests_system/lobster_html_report:test_html_report"
       # The lobster_codebeamer system tests stand up a Flask HTTPS mock server on
       # localhost; they depend on lobster's own provisioned CI environment and do not
       # run reliably in the sandboxed BCR test environment.
