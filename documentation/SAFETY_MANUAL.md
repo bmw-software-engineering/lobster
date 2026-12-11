@@ -30,6 +30,12 @@ Other purposes are not in the scope of this safety manual.
 This safety manual provides guidance only to the use of tools within the LOBSTER tool suite.
 The correctness and completeness of the input data provided to LOBSTER remain the responsibility of the user.
 
+#### Tracing Policy Diagram
+
+The tracing policy diagram in the HTML report is an informational visualization only.
+It shall be used to aid understanding of the configured tracing policy but shall not be
+considered authoritative evidence of traceability completeness, correctness, or compliance.
+
 ### Instructions
 #### Verify Input Data Completeness
 
