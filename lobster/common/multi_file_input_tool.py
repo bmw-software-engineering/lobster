@@ -32,7 +32,7 @@ def read_commented_file(file: str) -> List[str]:
        Returns all lines (without comments) as a list of strings.
     """
     # lobster-trace: req.Lines_In_Inputs_File
-    with open(file, "r", encoding="UTF-8") as fd:
+    with open(file, "r", encoding="UTF-8-SIG") as fd:
         return select_non_comment_parts(fd.readlines())
 
 
