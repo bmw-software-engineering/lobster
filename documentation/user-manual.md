@@ -1,5 +1,7 @@
 # LOBSTER User Manual
 
+![LOBSTER logo](lobster-logo.svg)
+
 ## Introduction and overview
 
 LOBSTER is a simple but extensible system for demonstrating and

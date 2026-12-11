@@ -29,6 +29,12 @@ py_test(
 )
 
 py_test(
+    name = "test_lobster_logo",
+    srcs = ["test_lobster_logo.py"],
+    data = ["//:documentation/lobster-logo.svg"],
+)
+
+py_test(
     name = "test_json",
     srcs = ["test_json.py"],
     deps = ["//lobster/tools/json"],
