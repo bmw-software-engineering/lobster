@@ -24,6 +24,11 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
+exports_files(
+    ["documentation/lobster-logo.svg"],
+    visibility = ["//tests_unit:__pkg__"],
+)
+
 py_library(
     name = "lobster",
     srcs = [
