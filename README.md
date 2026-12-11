@@ -1,5 +1,7 @@
 # LOBSTER
 
+![LOBSTER logo](documentation/lobster-logo.svg)
+
 The **L**ightweight **O**pen **B**MW **S**oftware **T**raceability
 **E**vidence **R**eport allows you to demonstrate software traceability
 and requirements coverage, which is essential for meeting standards

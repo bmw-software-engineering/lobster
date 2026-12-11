@@ -19,6 +19,7 @@
 
 * Documentation:
   - Fixed typos in the `lobster-tool-cpp` and `lobster-tool-python` package READMEs.
+  - Introduced a LOBSTER logo.
 
 ### 1.1.0
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 155" role="img" aria-labelledby="lobster-logo-title" aria-describedby="lobster-logo-description">
+  <title id="lobster-logo-title">LOBSTER logo</title>
+  <desc id="lobster-logo-description">The LOBSTER wordmark uses arrows for traceability relationships, interrupted strokes for traceability gaps, and eyes in the O to evoke a lobster.</desc>
+  <rect width="660" height="155" fill="#fff"/>
+  <defs>
+    <marker id="arrowhead" markerWidth="13" markerHeight="16" refX="0" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse" viewBox="0 0 13 16">
+      <path d="M0 0L13 8L0 16Z" fill="#000"/>
+    </marker>
+  </defs>
+  <g fill="#fff" stroke="#000" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M25 38V119H77" marker-end="url(#arrowhead)"/>
+    <g transform="translate(8 0)">
+      <ellipse cx="145" cy="79" rx="50" ry="40"/>
+    </g>
+    <g transform="translate(6 0)">
+      <path d="M215 39V119"/>
+      <path d="M215 79H250C280 79 280 39 250 39H231" fill="none" marker-end="url(#arrowhead)"/>
+      <path d="M215 79H250C283 79 283 119 250 119H231" fill="none"/>
+    </g>
+    <g transform="translate(14 0)">
+      <path d="M339.136823 39.127566C324.634546 33.941051 303.280734 36.034861 301 52C297 73 323 75 336 81C360 91 352 119 327 120C314 121 304 117 297 109" marker-start="url(#arrowhead)"/>
+    </g>
+    <g>
+      <path d="M398 39H458" marker-end="url(#arrowhead)"/>
+      <path d="M428 58V114"/>
+      <path d="M487 39V119H538" marker-end="url(#arrowhead)"/>
+      <path d="M503 79H534"/>
+      <path d="M485 39H538"/>
+      <path d="M570 39V114"/>
+      <path d="M586 39H599C633 39 633 83 599 83H570" fill="none"/>
+      <path d="M599 83L622.5 113.2" marker-end="url(#arrowhead)"/>
+    </g>
+  </g>
+  <g fill="#000" transform="translate(8 0)">
+    <circle cx="132" cy="78" r="8"/>
+    <circle cx="158" cy="78" r="8"/>
+  </g>
+  <g fill="#fff" transform="translate(8 0)">
+    <circle cx="132" cy="78" r="2.5"/>
+    <circle cx="158" cy="78" r="2.5"/>
+  </g>
+</svg>
