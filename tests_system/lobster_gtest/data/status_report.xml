@@ -4,7 +4,7 @@
     <testcase name="passes" status="run" file="stack.cpp" line="12">
       <properties>
         <property name="lobster-tracing" value="stack.first, stack.second"/>
-        <property name="given" value="an empty stack"/>
+        <property name="owner" value="stack team"/>
       </properties>
     </testcase>
     <testcase name="fails" status="run"><failure message="failed"/></testcase>

@@ -49,9 +49,8 @@ class PytestReportsTest(LobsterJunitSystemTestCaseBase):
         # lobster-trace: UseCases.Junit_Status_From_Report
         # lobster-trace: UseCases.Junit_Data_From_Report
         # GIVEN a pytest report (junit_family=xunit1) with passed, failed,
-        # errored, skipped and parametrized tests, tests in a class, tests
-        # following the Given/When/Then naming convention, and one test which
-        # records a Given property
+        # errored, skipped and parametrized tests, tests in a class, and one
+        # test which records an owner property
         # WHEN the tool is run
         asserter = self._run(
             "pytest_report.xml", "pytest_report.lobster"

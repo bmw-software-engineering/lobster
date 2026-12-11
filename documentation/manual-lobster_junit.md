@@ -43,7 +43,7 @@ Further properties of a test case:
 * `lobster-tracing-file` and `lobster-tracing-line` set the location of the
   test, if the one written by the test framework is not suitable.
 * Every other property is added to the item text as a line `:<Name>: <value>`,
-  e.g. `given`, `when` and `then`.
+  e.g. `owner`.
 
 ## Creating lobster files
 

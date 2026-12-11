@@ -29,10 +29,10 @@ class TestsLobsterTest(unittest.TestCase):
         with open(LOBSTER_FILE, encoding="UTF-8") as lobster_file:
             items = {item["tag"]: item for item in json.load(lobster_file)["data"]}
 
-        gtest_tag = "gtest Stack:GivenEmptyStack_ExpectSizeZero"
+        gtest_tag = "gtest Stack:SizeOfEmptyStackIsZero"
         python_tag = (
             "junit junit_writing_test.RunfilesTest:"
-            "test_GivenRunfiles_ExpectDataFileReadable"
+            "test_data_file_is_readable"
         )
         pytest_tags = sorted(set(items) - {gtest_tag, python_tag})
         self.assertEqual(len(pytest_tags), 1)
@@ -45,7 +45,7 @@ class TestsLobsterTest(unittest.TestCase):
         self.assertEqual(gtest_item["refs"], ["req stack.size"])
         self.assertEqual(
             gtest_item["text"],
-            ":Given: an empty stack\n:Test-spec: //stack:spec",
+            ":Owner: stack team\n:Test-spec: //stack:spec",
         )
 
         python_item = items[python_tag]

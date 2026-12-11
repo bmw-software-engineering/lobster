@@ -31,7 +31,7 @@ from pathlib import Path
 
 
 class RunfilesTest(unittest.TestCase):
-    def test_GivenRunfiles_ExpectDataFileReadable(self):
+    def test_data_file_is_readable(self):
         runfile = Path(__file__).parent / "runfile.txt"
         self.assertEqual(runfile.read_text(encoding="UTF-8").strip(),
                          "content provided as runfile")
@@ -44,7 +44,7 @@ def write_report(path: str, successful: bool):
         testsuite,
         "testcase",
         classname="junit_writing_test.RunfilesTest",
-        name="test_GivenRunfiles_ExpectDataFileReadable",
+        name="test_data_file_is_readable",
     )
     properties = ET.SubElement(testcase, "properties")
     ET.SubElement(properties, "property", name="lobster-tracing",

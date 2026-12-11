@@ -16,7 +16,7 @@
         <error message="NullPointerException" type="java.lang.NullPointerException"/>
       </testcase>
     </testsuite>
-    <testcase classname="" name="GivenEmptyStack_ExpectSizeZero">
+    <testcase classname="" name="SizeOfEmptyStackIsZero">
       <properties>
         <property name="lobster-tracing" value="Stack.Size"/>
       </properties>

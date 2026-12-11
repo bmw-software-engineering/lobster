@@ -1,11 +1,11 @@
 {
   "data": [
     {
-      "tag": "junit test_stack:test_GivenEmptyStack_WhenPopCalled_ExpectError",
+      "tag": "junit test_stack:test_pop_on_empty_stack_fails",
       "location": {
         "kind": "void"
       },
-      "name": "test_stack:test_GivenEmptyStack_WhenPopCalled_ExpectError",
+      "name": "test_stack:test_pop_on_empty_stack_fails",
       "messages": [],
       "just_up": [],
       "just_down": [],
@@ -64,11 +64,11 @@
       "status": "not run"
     },
     {
-      "tag": "junit test_stack:test_GivenValue_ExpectPositive[1]",
+      "tag": "junit test_stack:test_value_is_positive[1]",
       "location": {
         "kind": "void"
       },
-      "name": "test_stack:test_GivenValue_ExpectPositive[1]",
+      "name": "test_stack:test_value_is_positive[1]",
       "messages": [],
       "just_up": [],
       "just_down": [],
@@ -81,11 +81,11 @@
       "status": "ok"
     },
     {
-      "tag": "junit test_stack:test_GivenValue_ExpectPositive[2]",
+      "tag": "junit test_stack:test_value_is_positive[2]",
       "location": {
         "kind": "void"
       },
-      "name": "test_stack:test_GivenValue_ExpectPositive[2]",
+      "name": "test_stack:test_value_is_positive[2]",
       "messages": [],
       "just_up": [],
       "just_down": [],
@@ -98,11 +98,11 @@
       "status": "ok"
     },
     {
-      "tag": "junit test_stack:test_GivenRecorded_ExpectWarning",
+      "tag": "junit test_stack:test_recorded_property",
       "location": {
         "kind": "void"
       },
-      "name": "test_stack:test_GivenRecorded_ExpectWarning",
+      "name": "test_stack:test_recorded_property",
       "messages": [],
       "just_up": [],
       "just_down": [],
@@ -112,7 +112,7 @@
       ],
       "framework": "pytest",
       "kind": "test",
-      "text": ":Given: a recorded given",
+      "text": ":Owner: a recorded owner",
       "status": "ok"
     },
     {

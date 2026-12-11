@@ -48,7 +48,7 @@ class ReportDataTest(LobsterGtestSystemTestCaseBase):
         )
         item = items["gtest Stack:passes"]
         self.assertEqual(item["refs"], ["req stack.first", "req stack.second"])
-        self.assertEqual(item["text"], ":Given: an empty stack")
+        self.assertEqual(item["text"], ":Owner: stack team")
         self.assertEqual(item["location"]["file"], "stack.cpp")
         self.assertEqual(item["location"]["line"], 12)
 

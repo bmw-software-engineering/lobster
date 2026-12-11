@@ -1,11 +1,11 @@
 {
   "data": [
     {
-      "tag": "junit com.example.StackTest:GivenEmptyStack_ExpectSizeZero",
+      "tag": "junit com.example.StackTest:SizeOfEmptyStackIsZero",
       "location": {
         "kind": "void"
       },
-      "name": "com.example.StackTest:GivenEmptyStack_ExpectSizeZero",
+      "name": "com.example.StackTest:SizeOfEmptyStackIsZero",
       "messages": [],
       "just_up": [],
       "just_down": [],
