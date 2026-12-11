@@ -1,0 +1,18 @@
+package UseCases
+import req
+
+req.PotentialError Junit_Incorrect_Test_Status {
+    summary = "Test status is incorrect"
+    description = "The converter reports a failed or skipped test with an incorrect status."
+    impacts = ["A failed test may be mistaken for a passing test."]
+    affects = [Trace_Tests_From_JUnit_Reports]
+    impact_type = req.Impact_Type.Safety
+}
+
+req.PotentialError Junit_Incorrect_Test_Data {
+    summary = "Test data is incorrect or missing"
+    description = "The converter loses or changes test cases, requirement references, or locations."
+    impacts = ["The traceability report may show incorrect coverage."]
+    affects = [Trace_Tests_From_JUnit_Reports]
+    impact_type = req.Impact_Type.Safety
+}

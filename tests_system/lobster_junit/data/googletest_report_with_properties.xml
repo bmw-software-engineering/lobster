@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" name="AllTests">
+  <testsuite name="Cache" tests="6">
+    <testcase name="TwoProperties" status="run" file="cache.cpp" line="10">
+      <properties>
+        <property name="owner" value="explicit owner"/>
+        <property name="reviewer" value="explicit reviewer"/>
+      </properties>
+    </testcase>
+    <testcase name="EmptyValue" status="run" file="cache.cpp" line="20">
+      <properties>
+        <property name="owner" value=""/>
+        <property name="reviewer" value="explicit reviewer"/>
+      </properties>
+    </testcase>
+    <testcase name="WhitespaceValue" status="run" file="cache.cpp" line="30">
+      <properties>
+        <property name="reviewer" value="   "/>
+      </properties>
+    </testcase>
+    <testcase name="UpperCaseName" status="run" file="cache.cpp" line="40">
+      <properties>
+        <property name="OWNER" value="upper case name"/>
+      </properties>
+    </testcase>
+    <testcase name="DescriptionOnly" status="run" file="cache.cpp" line="50">
+      <properties>
+        <property name="description" value="only a description"/>
+      </properties>
+    </testcase>
+    <testcase name="PlainName" status="run" file="cache.cpp" line="60">
+      <properties>
+        <property name="owner" value="plain"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,27 @@
+package gtest_req
+import req
+import UseCases
+
+req.System_Requirement Reports_Without_Test_Case_Status_Ignored {
+  description = '''
+    IF an input XML file has no testcase with a status attribute, the tool
+    SHALL ignore the file.
+  '''
+  derived_from = [UseCases.Trace_Tests_From_JUnit_Reports]
+}
+
+req.System_Requirement Bazel_Test_Log_Reports_Ignored {
+  description = '''
+    IF an input XML file has a system-out element whose text starts with
+    "Generated test.log (", the tool SHALL ignore the file.
+  '''
+  derived_from = [UseCases.Trace_Tests_From_JUnit_Reports]
+}
+
+req.System_Requirement Gtest_Test_Status {
+  description = '''
+    The tool SHALL report skipped tests as not run, tests with an error or
+    failure as fail, and other executed tests as ok.
+  '''
+  derived_from = [UseCases.Trace_Tests_From_JUnit_Reports]
+}

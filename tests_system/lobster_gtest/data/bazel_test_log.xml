@@ -1,0 +1,8 @@
+<testsuites>
+  <testsuite name="pkg/test" errors="1">
+    <testcase name="pkg/test" classname="" status="run">
+      <error message="exited with error code 1"/>
+    </testcase>
+    <system-out>Generated test.log (if the file is not UTF-8)</system-out>
+  </testsuite>
+</testsuites>

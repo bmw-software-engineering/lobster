@@ -24,6 +24,7 @@ uv.configure(version = "0.8.24")
 
 bazel_dep(name = "googletest", version = "1.13.0")
 bazel_dep(name = "platforms", version = "0.0.11")
+bazel_dep(name = "bazel_skylib", version = "1.7.1", dev_dependency = True)
 
 # Pinned Chrome for Testing binaries for the Selenium system test.
 # To update: pick a version from https://googlechromelabs.github.io/chrome-for-testing/

@@ -51,6 +51,21 @@ command line might look like:
 $ lobster_gtest . --out gtests.lobster
 ```
 
+## Test status
+
+A test which was not run or was skipped (`result="skipped"` or a `skipped`
+element) has the status `not run`. A test with a `failure` or an `error` element
+has the status `fail`, and every other test has the status `ok`.
+
+## Reports of other test frameworks
+
+`lobster-gtest` reads GoogleTest XML reports only and ignores XML files in
+which no test case has a `status` attribute, such as the JUnit XML reports of
+pytest, and the XML report which Bazel generates for a test that crashed (it
+contains the Bazel test log). To trace tests of other frameworks, or a test
+suite which mixes frameworks, use [lobster-junit](manual-lobster_junit.md),
+which writes the same items for GoogleTest reports.
+
 ## Example
 
 The LOBSTER testsuite contains a working example:

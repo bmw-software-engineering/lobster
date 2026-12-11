@@ -12,6 +12,7 @@ def _lobster_gtest_subrule_impl(ctx, tests, _lobster_gtest):
         inputs = tests,
         outputs = [lobster_gtest_trace],
         arguments = [args],
+        mnemonic = "LobsterGtest",
         progress_message = "lobster-gtest {}".format(lobster_gtest_trace.path),
     )
 

@@ -46,6 +46,13 @@ You shall verify that all intended input artifacts have been provided to the LOB
 Every LOBSTER tool can only analyse artifacts that are available as input.
 Missing input artifacts may result in incomplete traceability analysis and misleading coverage results.
 
+When using `lobster-gtest` or `lobster-junit`, verify that the converted items
+account for the test cases in every intended report and that their status and
+references match the reports. For pytest, source locations require
+`junit_family=xunit1`. Generic JUnit dialects and Bazel report generation
+require assessment in the intended toolchain; the presence of requirements and
+tests alone does not establish qualification.
+
 **Example:**
 
 A test specification file is not included in the LOBSTER analysis.
