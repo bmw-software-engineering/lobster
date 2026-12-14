@@ -1,0 +1,22 @@
+package gtest_req
+import req
+
+req.Software_Requirement Gtest_Accepts_Reports_With_Test_Case_Status {
+  description = '''
+    GtestReportReader.accepts SHALL accept a testsuites root with a testcase
+    having a status attribute unless the report contains a Bazel-generated log.
+  '''
+  derived_from = [
+    Reports_Without_Test_Case_Status_Ignored,
+    Bazel_Test_Log_Reports_Ignored,
+  ]
+}
+
+req.Software_Requirement Gtest_Status_From_Report {
+  description = '''
+    The reader SHALL mark a test not run when its status is not run, its
+    result is skipped, or it has a skipped element. It SHALL mark an executed
+    test as failed when it has a failure or error element.
+  '''
+  derived_from = [Gtest_Test_Status]
+}

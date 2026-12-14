@@ -1,5 +1,7 @@
 # LOBSTER User Manual
 
+![LOBSTER logo](lobster-logo.svg)
+
 ## Introduction and overview
 
 LOBSTER is a simple but extensible system for demonstrating and
@@ -131,6 +133,12 @@ All its final html outputs are to be seen [here](https://github.com/bmw-software
 * [lobster_cpptest](manual-lobster_cpptest.md): for tracing requirements and/or defects from C++ tests.
 * [lobster_gtest](manual-lobster_gtest.md): for tracing tags in
   (executed) googletests.
+
+### Tests of any framework
+
+* [lobster_junit](manual-lobster_junit.md): for tracing tags in the JUnit XML
+  reports of (executed) tests of any test framework, e.g. pytest or
+  googletest.
 
 > **Note:** The lobster-cpp tool needs a clang-tidy file. Don't forget to generate it to be able to use this conversion tool.
 

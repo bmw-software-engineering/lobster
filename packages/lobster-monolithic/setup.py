@@ -69,6 +69,7 @@ setuptools.setup(
     license="GNU Affero General Public License v3",
     packages=setuptools.find_packages(),
     package_data={
+        "lobster.common": ["*.yamale"],
         "lobster.tools.core.html_report":["assets/*"],
         "lobster.tools.trlc": ["*.yamale"],
     },
@@ -104,6 +105,7 @@ setuptools.setup(
             "lobster-cpptest = lobster.tools.cpptest.cpptest:main",
             "lobster-gtest = lobster.tools.gtest.gtest:main",
             "lobster-json = lobster.tools.json.json:main",
+            "lobster-junit = lobster.tools.junit.junit:main",
             "lobster-trlc = lobster.tools.trlc.trlc_tool:main",
             "lobster-pkg = lobster.tools.pkg.pkg:main",
             "lobster-rst-report = lobster.tools.core.rst_report.rst_report:main"

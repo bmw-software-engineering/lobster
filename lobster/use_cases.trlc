@@ -224,6 +224,16 @@ req.UseCase Show_Tracing_Policy {
     ]
 }
 
+req.UseCase Write_Tracing_Policy_In_Yaml {
+    description = '''
+        As a requirements manager I want to write the tracing policy as a YAML file,
+        so that I can use a widely known, tool-supported file format.
+    '''
+    affected_tools = [
+        req.Tools.lobster_report
+    ]
+}
+
 req.UseCase Show_codebeamer_links {
     description = '''
         As a requirements manager I want the traceability report to mention the
@@ -391,6 +401,19 @@ req.UseCase Codebeamer_Baseline_Query {
     '''
     affected_tools = [
         req.Tools.lobster_codebeamer,
+    ]
+}
+
+req.UseCase Trace_Tests_From_JUnit_Reports {
+    description = '''
+        As a test engineer I want to trace the test cases of every test framework
+        that writes JUnit XML reports, for example GoogleTest or pytest, to
+        requirements with one tool, so that a test suite which mixes such
+        frameworks is traced without sorting the reports by framework.
+    '''
+    affected_tools = [
+        req.Tools.lobster_junit,
+        req.Tools.lobster_gtest,
     ]
 }
 

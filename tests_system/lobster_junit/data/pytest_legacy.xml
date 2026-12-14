@@ -1,0 +1,5 @@
+<testsuites>
+  <testsuite name="pytest">
+    <testcase classname="test_stack" name="test_pop" file="test_stack.py" line="4"/>
+  </testsuite>
+</testsuites>

@@ -2,8 +2,60 @@
 
 ## Changelog
 
+### 1.1.3-dev
 
-### 1.1.0-dev
+* `lobster-online-report`:
+  - Stop logging false submodule errors for files in the main repository.
+
+
+### 1.1.2
+
+* `trlc bazel dep`: update to trlc==4.0.0
+
+* `lobster-html-report`:
+  - Render the tracing policy diagram without Graphviz or other external tools,
+    using uniform white nodes with a shared coloured accent stripe.
+  - Remove the `--dot` option and `dot_path` API parameter.
+  - Clearly mark the tracing policy visualization as not qualified for safety-related use.
+
+* `lobster-junit`: New tool, released in the new package
+  `bmw-lobster-tool-junit`. It extracts tracing tags from JUnit XML test
+  reports of any test framework, for example pytest, and from GoogleTest
+  reports, detecting the dialect of every report. For GoogleTest reports it
+  writes the same items as `lobster-gtest`. The reports are read in sorted
+  order, and an XML file which is not well-formed is reported with its filename
+  and fails the tool.
+
+* Bazel: New rules `test_report` and `lobster_junit`, and subrules
+  `subrule_test_report` and `subrule_lobster_junit`. `test_report` runs a test
+  of any framework with its runfiles and passes the location of its XML report
+  in the environment (`XML_OUTPUT_FILE`, `GTEST_OUTPUT`) instead of as command
+  line arguments, so that e.g. `py_test` targets can be traced. It fails for a
+  test which inherits environment variables (`env_inherit`). The existing
+  rules `gtest_report` and `lobster_gtest` are unchanged, except that the
+  action of `lobster_gtest` has the mnemonic `LobsterGtest`.
+
+* `lobster-gtest`:
+  - XML files in which no test case has a `status` attribute, e.g. JUnit XML
+    reports of pytest, are now ignored instead of aborting the tool with a
+    `KeyError`. The output for GoogleTest reports is unchanged.
+  - The XML report which Bazel generates for a test that crashed or did not
+    write a report (it contains the Bazel test log) is now ignored. Previously
+    its test case was reported with the status `ok`, although the test had
+    failed.
+  - A skipped test (`result="skipped"` or a `skipped` element) now has the
+    status `not run` instead of `ok`, and a test with an `error` element now has
+    the status `fail` instead of `ok`.
+  - The XML files are read in sorted order, and an XML file which is not
+    well-formed is reported with its filename and fails the tool.
+
+### 1.1.1
+
+* Documentation:
+  - Fixed typos in the `lobster-tool-cpp` and `lobster-tool-python` package READMEs.
+  - Introduced a LOBSTER logo.
+
+### 1.1.0
 
 * Created the initial LOBSTER Safety Manual as a baseline safety guidance document.
   It will be updated and refined as needed.
@@ -18,9 +70,15 @@
   - Added support for experimental feature TRLC Markdown which takes
   `.trlc.md` as a valid input file extension.
 
-* `trlc bazel dep`: update to trlc==3.0.1
+* `trlc bazel dep`: update to trlc==3.1.2
 
 * `lobster-report`:
+  - Tracing policies can now be written in `yaml` files or in the custom LOBSTER file
+    format.
+    A deprecation warning will be shown on `stdout` if the user provides a configuration
+    file in the custom LOBSTER file format.
+    Support for this format will be removed in a future release.
+    All users are encouraged to switch to the `yaml` file format.
   - Lifted the restriction that levels in the tracing policy must be defined in order.
     Example:
 
@@ -59,11 +117,13 @@
     the `--config` argument.
 
 * `lobster-online-report`:
-  - Stop logging false submodule errors for files in the main repository.
   - Fixed a problem where `lobster-online-report` kept the Git repository folder
     locked after it had finished, because the Git helper processes of the repository
     were not released. On Windows this prevented deleting or moving the folder
     (`PermissionError: [WinError 32]`).
+
+* `lobster-html-report`:
+  - Implementation items now display their text blocks in the report.
 
 * Removed wrong statement from `schemas.md` regarding "status" field.
 
@@ -80,7 +140,7 @@
 
 * `lobster-gtest`:
   - Export all record properties for report generation: Enable GWT Pattern
-  - Minimize Bazel Gtest output to stdout during bazel build
+  - Minimize Bazel Gtest output to `stdout` during bazel build
 
 * `lobster-codebeamer`:
   - Added `baseline_id` support for cbQL queries. When set, the tool queries

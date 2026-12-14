@@ -27,9 +27,16 @@ req.System_Requirement Item_Data_Unique {
 
 req.System_Requirement Tracing_Policy_Image {
     description = '''
-      IF the tool "dot" is available, 
-      THEN the tool shall include a visualization of the tracing policy
-      in the HTML report.
+      The tool shall include a tracing policy visualization in every HTML report
+      without requiring an external rendering utility.
+    '''
+    derived_from = [UseCases.Show_Tracing_Policy]
+}
+
+req.System_Requirement Tracing_Policy_Node_Design {
+    description = '''
+      In the tracing policy visualization, every level shall use the same box design
+      regardless of whether the level kind is requirements, implementation, or activity.
     '''
     derived_from = [UseCases.Show_Tracing_Policy]
 }

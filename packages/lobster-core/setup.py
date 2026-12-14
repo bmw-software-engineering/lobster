@@ -69,6 +69,7 @@ setuptools.setup(
     license="GNU Affero General Public License v3",
     packages=["lobster",
               "lobster.common",
+              "lobster.common.test_report",
               "lobster.htmldoc",
               "lobster.tools.core.ci_report",
               "lobster.tools.core.html_report",
@@ -76,6 +77,7 @@ setuptools.setup(
               "lobster.tools.core.online_report_nogit",
               "lobster.tools.core.report",
               "lobster.tools.core.rst_report"],
+    package_data={"lobster.common": ["*.yamale"]},
     install_requires=[
         "Markdown~=3.7",
         "PyYAML>=6.0",

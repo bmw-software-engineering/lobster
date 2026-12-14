@@ -31,7 +31,6 @@ from tests_system.testrunner import TestRunner
 class CmdArgs:
     lobster_report: Optional[str] = None
     out: Optional[str] = None
-    dot: Optional[str] = None
     high_contrast: Optional[str] = None
     render_md: bool = False
 
@@ -50,7 +49,6 @@ class CmdArgs:
             cmd_args.append("--render-md")
 
         append_if_string("--out", self.out)
-        append_if_string("--dot", self.dot)
         append_if_string("--high-contrast", self.high_contrast)
         return cmd_args
 
@@ -71,6 +69,10 @@ class LobsterUITestRunner(TestRunner):
         options = Options()
         options.add_argument("--headless")
         options.add_argument("--disable-dev-shm-usage")
+        # Chrome's sandbox cannot start on Ubuntu 24.04 CI runners (AppArmor
+        # blocks unprivileged user namespaces) or inside the Bazel sandbox.
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-gpu")
         return options
 
     def get_chrome_driver(self):

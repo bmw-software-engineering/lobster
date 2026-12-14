@@ -12,7 +12,7 @@ trap 'printf "❌ ERROR: tool %s failed during phase: %s\n" "$CURRENT_TOOL" "$CU
 rm -rf tracing_out
 mkdir -p tracing_out docs
 
-TOOLS=("codebeamer" "cpptest" "trlc" "json" "pkg" "report" "html_report" "online_report" "ci_report")
+TOOLS=("codebeamer" "cpptest" "gtest" "junit" "trlc" "json" "pkg" "report" "html_report" "online_report" "ci_report")
 
 for tool in "${TOOLS[@]}"; do
     # delete all top-level files in tracing_out, but keep nested files
@@ -51,7 +51,12 @@ for tool in "${TOOLS[@]}"; do
     done
 
     CURRENT_PHASE="generate implementation traces"
-    python lobster-python.py "lobster/tools/$TOOL_PATH" --out="tracing_out/code.lobster"
+    code_paths=("lobster/tools/$TOOL_PATH")
+    tracing_policy="tracing/tracing_policy.conf"
+    if [[ "$tool" == "gtest" || "$tool" == "junit" ]]; then
+        code_paths+=("lobster/common/test_report")
+    fi
+    python lobster-python.py "${code_paths[@]}" --out="tracing_out/code.lobster"
     CURRENT_PHASE="generate system test traces"
     python lobster-python.py "tests_system/lobster_$tool" --activity \
         --out="tracing_out/system-tests.lobster"
@@ -59,8 +64,18 @@ for tool in "${TOOLS[@]}"; do
     python lobster-python.py "tests_unit/lobster_$tool" --activity \
         --out="tracing_out/unit-tests.lobster"
 
+    if [[ "$tool" == "gtest" || "$tool" == "junit" ]]; then
+        for artifact in potential-errors test-specifications; do
+            CURRENT_PHASE="generate $artifact artifact"
+            python lobster-trlc.py \
+                --config="tracing/lobster_$tool/$tool.$artifact.lobster-trlc.yaml" \
+                --out="tracing_out/$artifact.lobster"
+        done
+        tracing_policy="tracing/test-report-qualification.conf"
+    fi
+
     CURRENT_PHASE="generate report"
-    python lobster-report.py --lobster-config=tracing/tracing_policy.conf \
+    python lobster-report.py --lobster-config="$tracing_policy" \
         --out="tracing_out/tracing.lobster"
 
     CURRENT_PHASE="create online report configuration"

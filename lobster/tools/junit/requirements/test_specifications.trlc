@@ -1,0 +1,18 @@
+package UseCases
+import req
+
+req.TestSpecification Junit_Status_From_Report {
+    description = '''
+      Verify passing, failed, errored and skipped test cases produce the
+      corresponding activity statuses.
+    '''
+    verifies = [Junit_Incorrect_Test_Status]
+}
+
+req.TestSpecification Junit_Data_From_Report {
+    description = '''
+      Verify the activity count, identifiers, requirement references and
+      source locations against the input report.
+    '''
+    verifies = [Junit_Incorrect_Test_Data]
+}

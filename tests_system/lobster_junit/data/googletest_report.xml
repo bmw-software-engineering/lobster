@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" name="AllTests">
+  <testsuite name="Stack" tests="6">
+    <testcase name="PopOnEmptyStackFails" status="run" file="stack.cpp" line="10">
+      <properties>
+        <property name="description" value="Popping fails"/>
+        <property name="lobster-tracing" value="req.one"/>
+      </properties>
+    </testcase>
+    <testcase name="SizeOfEmptyStackIsZero" status="run" file="stack.cpp" line="20"/>
+    <testcase name="PushOnFullStackOverflows" status="run" file="stack.cpp" line="30"/>
+    <testcase name="ServerSendsOk" status="run" file="stack.cpp" line="40"/>
+    <testcase name="ThreeItemsGiveThreeResults" status="run" file="stack.cpp" line="50"/>
+    <testcase name="OutputMatchesInput/0" status="run" file="stack.cpp" line="60"/>
+  </testsuite>
+</testsuites>

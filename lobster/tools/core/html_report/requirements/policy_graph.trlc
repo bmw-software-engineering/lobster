@@ -1,0 +1,120 @@
+package core_html_report_req
+import req
+import html_req
+
+req.Software_Requirement Policy_Graph_Layers {
+  description = '''
+    The render_svg function SHALL place each node in a layer whose index is
+    the length of the longest directed path from a node with no incoming edges
+    to that node, excluding edges that close a cycle.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Node_Shapes {
+  description = '''
+    The render_svg function SHALL draw every node using the same rounded-rectangle
+    box design, independent of the node's level kind.
+  '''
+  derived_from = [html_req.Tracing_Policy_Node_Design]
+}
+
+req.Software_Requirement Policy_Graph_Node_Labels {
+  description = '''
+    The render_svg function SHALL draw each node label in bold SVG text.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Node_Details {
+  description = '''
+    The render_svg function SHALL draw non-empty node detail text below the label
+    in regular-weight text smaller than the label, and SHALL omit the detail text
+    when it is empty.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Node_Hrefs {
+  description = '''
+    The render_svg function SHALL wrap a node in an SVG anchor with the given href
+    when the href is non-empty, and SHALL NOT wrap the node in an anchor
+    when the href is empty.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Text_Escaping {
+  description = '''
+    The render_svg function SHALL escape XML-special characters in node labels
+    and node detail text before writing them as SVG text content.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Href_Escaping {
+  description = '''
+    The render_svg function SHALL escape quotes and XML-special characters
+    in a node href before writing it as an SVG attribute value.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Edge_Selection {
+  description = '''
+    The render_svg function SHALL render an edge only when both its source and target
+    identifiers are present in the node list, and SHALL ignore all other edges.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Edge_Rendering {
+  description = '''
+    The render_svg function SHALL draw each selected edge from its source node
+    to its target node using straight SVG line segments and an arrowhead.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Cycle_Edges {
+  description = '''
+    The render_svg function SHALL draw each edge identified as closing a directed
+    cycle, including a self-loop, with a dashed line.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Node_Coverage {
+  description = '''
+    When a coverage ratio is given, the render_svg function SHALL display its value
+    rounded to the nearest integer percent, clamped to 0 through 100, and SHALL draw
+    a circular gauge whose arc is proportional to the clamped value. When a coverage
+    ratio is not given, it SHALL omit the gauge.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Direction {
+  description = '''
+    The render_svg function SHALL stack layers from top to bottom when vertical
+    layout is selected, which is the default, and SHALL arrange them from left
+    to right when vertical layout is disabled.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Deterministic {
+  description = '''
+    The render_svg function SHALL return identical SVG text for identical
+    node lists, edge lists, and layout direction.
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}
+
+req.Software_Requirement Policy_Graph_Svg_Accessibility {
+  description = '''
+    The render_svg function SHALL return an SVG document with a title,
+    role="img", and aria-label="LOBSTER Tracing Policy".
+  '''
+  derived_from = [html_req.Tracing_Policy_Image]
+}

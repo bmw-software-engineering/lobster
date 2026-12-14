@@ -1,5 +1,7 @@
 # LOBSTER
 
+![LOBSTER logo](documentation/lobster-logo.svg)
+
 The **L**ightweight **O**pen **B**MW **S**oftware **T**raceability
 **E**vidence **R**eport allows you to demonstrate software traceability
 and requirements coverage, which is essential for meeting standards
@@ -39,13 +41,11 @@ Alternatively, use `pipx`:
 $ pipx install bmw-lobster --include-deps
 ```
 
-For the HTML Report `graphviz` is also used to generate the tracing policy diagram.
+The HTML report renders the tracing policy diagram without additional tools.
+The visualization is not qualified for safety-related use; see
+[QUALIFICATION.md](QUALIFICATION.md).
 More on tracing policies can be found in the user manual on
 [configuration files](documentation/config_files.md).
-
-```
-$ sudo apt-get install -y graphviz
-```
 
 The `lobster-cpp` converter tool needs a specific version of `clang-tidy`.
 Please see [here](documentation/user-manual.md#clang-tidy-file-generation) to create it.
@@ -74,13 +74,15 @@ The following verification and miscellaneous frameworks are supported:
 
 * Bazel, see [Python3](packages/lobster-tool-python/README.md)
 * [GoogleTest](packages/lobster-tool-gtest/README.md)
+* [JUnit XML](packages/lobster-tool-junit/README.md) for tests of any
+  framework which writes JUnit XML reports, e.g. pytest
 * [JSON](packages/lobster-tool-json/README.md) useful if your test
   framework is encoded in JSON
 
 ## Documentation
 
 * [User Manual](documentation/user-manual.md)
-* [LOBSTER Safety Manual](documentation/SAFETY_MANUAL.md)
+* [Safety Manual](documentation/SAFETY_MANUAL.md)
 * Writing [configuration files](documentation/config_files.md) for LOBSTER.
 * It is easy to expand the languages and activities supported by
   LOBSTER by adding new tracing tools, as long as they create data in
@@ -102,6 +104,7 @@ The individual PyPI packages that `bmw-lobster` depends on are:
 * `bmw-lobster-tool-cpptest` (for C/C++ code) [Link](https://pypi.org/project/bmw-lobster-tool-cpp)
 * `bmw-lobster-tool-gtest` (for GoogleTest tests) [Link](https://pypi.org/project/bmw-lobster-tool-gtest)
 * `bmw-lobster-tool-json` (for activities in JSON) [Link](https://pypi.org/project/bmw-lobster-tool-json)
+* `bmw-lobster-tool-junit` (for JUnit XML test reports, e.g. pytest) [Link](https://pypi.org/project/bmw-lobster-tool-junit)
 * `bmw-lobster-tool-python` (for Python3 code) [Link](https://pypi.org/project/bmw-lobster-tool-python)
 * `bmw-lobster-tool-trlc` (for TRLC code) [Link](https://pypi.org/project/bmw-lobster-tool-trlc)
 * `miss_hit` (for MATLAB/Octave code or Simulink models) [Link](https://pypi.org/project/miss_hit)

@@ -30,6 +30,12 @@ Other purposes are not in the scope of this safety manual.
 This safety manual provides guidance only to the use of tools within the LOBSTER tool suite.
 The correctness and completeness of the input data provided to LOBSTER remain the responsibility of the user.
 
+#### Tracing Policy Diagram
+
+The tracing policy diagram in the HTML report is an informational visualization only.
+It shall be used to aid understanding of the configured tracing policy but shall not be
+considered authoritative evidence of traceability completeness, correctness, or compliance.
+
 ### Instructions
 #### Verify Input Data Completeness
 
@@ -39,6 +45,13 @@ You shall verify that all intended input artifacts have been provided to the LOB
 
 Every LOBSTER tool can only analyse artifacts that are available as input.
 Missing input artifacts may result in incomplete traceability analysis and misleading coverage results.
+
+When using `lobster-gtest` or `lobster-junit`, verify that the converted items
+account for the test cases in every intended report and that their status and
+references match the reports. For pytest, source locations require
+`junit_family=xunit1`. Generic JUnit dialects and Bazel report generation
+require assessment in the intended toolchain; the presence of requirements and
+tests alone does not establish qualification.
 
 **Example:**
 

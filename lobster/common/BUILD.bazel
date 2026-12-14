@@ -34,13 +34,21 @@ py_library(
         "multi_file_input_tool.py",
         "parser.py",
         "policy_builder.py",
+        "policy_graph.py",
         "raw_policy.py",
         "report.py",
         "tool.py",
+        "tracing_policy_loader.py",
         "version.py",
+        "yaml_policy_reader.py",
+        "yaml_validation.py",
+    ],
+    data = [
+        "tracing_policy.yamale",
     ],
     visibility = ["//visibility:public"],
     deps = [
-        requirement("pyyaml")
+        requirement("pyyaml"),
+        requirement("yamale"),
     ],
 )
