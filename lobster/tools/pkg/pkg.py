@@ -313,7 +313,7 @@ class PkgTool(MultiFileInputTool):
 
         for file_path in file_list:
             filename = Path(file_path).name
-            with open(file_path, "r", encoding="UTF-8") as file:
+            with open(file_path, "r", encoding="UTF-8-SIG") as file:
                 try:
                     file_content = file.read()
 
