@@ -394,6 +394,8 @@ class Lobster_Visitor(cst.CSTVisitor):
 
     def visit_Comment(self, node):
         line = self.get_metadata(PositionProvider, node).start.line
+        # Comments before the first statement are visited before any
+        # definition exists, so they belong to the module.
         # For some reason the comment in a class is associated with
         # its constructor. We can check if it preceeds it (by line),
         # and so associate it with the enclosing item.
@@ -402,17 +404,28 @@ class Lobster_Visitor(cst.CSTVisitor):
            self.current_node.location.line > line:
             actual = self.current_node.parent
         else:
-            actual = self.current_node
+            actual = self.current_node or self.module
 
         if node.value.startswith(LOBSTER_TRACE_PREFIX):
+            if actual is self.module:
+                self.warn_module_level_annotation(node.value, line)
+                return
             tag = node.value[len(LOBSTER_TRACE_PREFIX):].strip()
             actual.register_tag(
                 Tracing_Tag.from_text(self.namespace,
                                       tag))
 
         elif node.value.startswith(LOBSTER_JUST_PREFIX):
+            if actual is self.module:
+                self.warn_module_level_annotation(node.value, line)
+                return
             reason = node.value[len(LOBSTER_JUST_PREFIX):].strip()
             actual.register_justification(reason)
+
+    def warn_module_level_annotation(self, annotation, line):
+        print(f"{self.file_name}:{line}: warning: ignored module-level "
+              f"annotation '{annotation}' because only annotations inside "
+              f"a function or class are used", file=sys.stderr)
 
 
 def process_file(file_name, options):
