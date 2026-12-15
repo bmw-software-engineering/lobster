@@ -76,7 +76,7 @@ class ParserForRequirements:
         """
 
         try:
-            with open(file, "r", encoding="UTF-8", errors="ignore") as f:
+            with open(file, "r", encoding="UTF-8-SIG", errors="ignore") as f:
                 lines = f.readlines()
 
         except Exception as e:  # pylint: disable=broad-exception-caught
