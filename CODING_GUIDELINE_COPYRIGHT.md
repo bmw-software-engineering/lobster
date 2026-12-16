@@ -1,6 +1,10 @@
 # Copyright Header Guideline
 
-Each `.py` file shall have a copyright header.
+The following files shall have a copyright header:
+
+- `.py`
+- `.svg`
+
 The repository license already covers all files in the repository
 (unless explicitly stated otherwise for selected files), but adding the license
 to each file individually is still best practice. This reduces the risk that a

@@ -1,3 +1,21 @@
+<!--
+LOBSTER - Lightweight Open BMW Software Traceability Evidence Report
+Copyright (C) 2026 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public
+License along with this program. If not, see
+<https://www.gnu.org/licenses/>.
+-->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 155" role="img" aria-labelledby="lobster-logo-title" aria-describedby="lobster-logo-description">
   <title id="lobster-logo-title">LOBSTER logo</title>
   <desc id="lobster-logo-description">The LOBSTER wordmark uses arrows for traceability relationships, interrupted strokes for traceability gaps, and eyes in the O to evoke a lobster.</desc>
