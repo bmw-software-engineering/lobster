@@ -4,6 +4,9 @@
 
 ### 1.1.3-dev
 
+* `lobster-online-report`:
+  - Stop logging false submodule errors for files in the main repository.
+
 * All LOBSTER tools that read user input files now accept files which start 
   with a UTF-8 byte order mark (BOM).
 
