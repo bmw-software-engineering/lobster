@@ -420,17 +420,22 @@ class TestCase:
 
     @staticmethod
     def get_range_for_doxygen_comments(lines, index_of_test_definition):
-        comments = ["///", "//", "/*", "*"]
-        has_at_least_one_comment = True
-        index_pointer = index_of_test_definition - 1
-        while index_pointer > 0:
-            if any(x in lines[index_pointer] for x in comments):
-                index_pointer -= 1
-            else:
-                has_at_least_one_comment = False
-                break
-        start_index = index_pointer \
-            if has_at_least_one_comment \
-            else index_pointer + 1
-        doxygen_comments_line_range = (start_index, index_of_test_definition)
-        return doxygen_comments_line_range
+        start_index = index_of_test_definition
+        while start_index > 0 and TestCase._is_comment_only_line(
+                lines[start_index - 1]
+        ):
+            start_index -= 1
+        return start_index, index_of_test_definition
+
+    @staticmethod
+    def _is_comment_only_line(line) -> bool:
+        """
+        Returns True if the line belongs to a comment block. Code which merely
+        contains "*" or a trailing comment does not count, because otherwise
+        the documentation of the previous test case would be collected, too.
+        """
+        line = line.strip()
+        if line.startswith(("//", "/*", "*")):
+            return True
+        # last line of a block comment without a leading "*"
+        return line.endswith("*/") and "/*" not in line

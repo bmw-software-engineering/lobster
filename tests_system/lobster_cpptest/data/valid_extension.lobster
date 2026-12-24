@@ -707,14 +707,14 @@
       "status": null
     },
     {
-      "tag": "cpp valid_extension.cpp:1:SingleComment:205",
+      "tag": "cpp valid_extension.cpp:1:SingleComment:206",
       "location": {
         "kind": "file",
         "file": "valid_extension.cpp",
-        "line": 205,
+        "line": 206,
         "column": null
       },
-      "name": "valid_extension.cpp:1:SingleComment:205",
+      "name": "valid_extension.cpp:1:SingleComment:206",
       "messages": [],
       "just_up": [],
       "just_down": [],
