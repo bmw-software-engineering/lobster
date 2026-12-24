@@ -7,6 +7,10 @@
 * All LOBSTER tools that read user input files now accept files which start 
   with a UTF-8 byte order mark (BOM).
 
+* `lobster-cpptest`: no longer assigns the requirements of the previous test case
+  to a test case, if the code line between them contains a `*` or a trailing
+  comment.
+
 ### 1.1.2
 
 * `trlc bazel dep`: update to trlc==4.0.0

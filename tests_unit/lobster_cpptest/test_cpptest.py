@@ -467,6 +467,46 @@ class LobsterCpptestTests(unittest.TestCase):
                 os.remove(output_file)
 
 
+class DocumentationRangeTest(unittest.TestCase):
+    def _parse(self, content):
+        with TempContentFile(content) as file:
+            return ParserForRequirements.collect_test_cases(file)
+
+    def test_requirements_of_previous_test_are_not_collected(self):
+        # lobster-trace: cpptest_req.TestCase_Parses_Requirement_Tags
+        for first_test in (
+                "TEST(Suite, First) { EXPECT_EQ(*pointer, 1); }",
+                "TEST(Suite, First) { EXPECT_EQ(2 * 3, 6); }",
+                "TEST(Suite, First) {}  // trailing comment",
+                "TEST(Suite, First) {}  /* trailing comment */",
+        ):
+            with self.subTest(first_test=first_test):
+                test_cases = self._parse(
+                    "#include <gtest/gtest.h>\n"
+                    "/// @requirement CB-#1\n"
+                    f"{first_test}\n"
+                    "/// @requirement CB-#2\n"
+                    "TEST(Suite, Second) {}\n"
+                )
+                self.assertEqual(
+                    [["CB-#1"], ["CB-#2"]],
+                    [test_case.requirements for test_case in test_cases],
+                )
+                self.assertEqual(
+                    [2, 4],
+                    [test_case.docu_start_line for test_case in test_cases],
+                )
+
+    def test_block_comment_closed_on_text_line(self):
+        # lobster-trace: cpptest_req.TestCase_Parses_Requirement_Tags
+        test_cases = self._parse(
+            "/** @brief some test\n"
+            "    @requirement CB-#1 */\n"
+            "TEST(Suite, First) {}\n"
+        )
+        self.assertEqual(["CB-#1"], test_cases[0].requirements)
+
+
 class ParseConfigFileErrorTests(unittest.TestCase):
     def test_missing_file_raises(self):
         # lobster-trace: cpptest_req.Parse_Config_File_Raises_When_File_Missing
