@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
 # lobster_python - Extract Python tracing tags for LOBSTER
-# Copyright (C) 2022-2023 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
+# Copyright (C) 2022-2026 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as
@@ -359,7 +359,7 @@ class Lobster_Visitor(cst.CSTVisitor):
             elif isinstance(dec_args[self.dec_arg_name], list):
                 for item in dec_args[self.dec_arg_name]:
                     tag = Tracing_Tag(self.namespace, item)
-                self.current_node.register_tag(tag)
+                    self.current_node.register_tag(tag)
 
             else:
                 tag = Tracing_Tag(self.namespace,

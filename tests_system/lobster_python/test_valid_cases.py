@@ -49,6 +49,35 @@ class ValidCasesPython(LobsterPythonSystemTestCaseBase):
         asserter.assertExitCode(0)
         asserter.assertOutputFiles()
 
+    def test_decorator_with_list_of_tags(self):
+        """Test that --parse-decorator records every tag of a list.
+
+        GIVEN a function decorated with a list of two tags and a function
+        decorated with an empty list
+        WHEN lobster-python runs with --parse-decorator
+        THEN both tags of the first function are recorded and the second
+        function has none
+        """
+        OUT_FILE = "decorator_list.lobster"
+
+        self._test_runner.declare_input_file(
+            self._data_directory / "decorator_list.py"
+        )
+
+        self._test_runner.cmd_args.files = ["decorator_list.py"]
+        self._test_runner.cmd_args.single = True
+        self._test_runner.cmd_args.out = OUT_FILE
+        self._test_runner.cmd_args.parse_decorator = ["trlc_reference", "requirement"]
+
+        self._test_runner.declare_output_file(self._data_directory / OUT_FILE)
+
+        completed_process = self._test_runner.run_tool_test()
+        asserter = Asserter(self, completed_process, self._test_runner)
+        asserter.assertNoStdErrText()
+        asserter.assertStdOutNumAndFile(2, OUT_FILE)
+        asserter.assertExitCode(0)
+        asserter.assertOutputFiles()
+
 
 if __name__ == "__main__":
     unittest.main()
