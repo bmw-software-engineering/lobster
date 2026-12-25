@@ -7,6 +7,12 @@
 * All LOBSTER tools that read user input files now accept files which start 
   with a UTF-8 byte order mark (BOM).
 
+* `lobster-python`: With `--parse-decorator`, every tag of a list is now
+  recorded. Previously only the last one was recorded, and an empty list could
+  abort the tool with an `UnboundLocalError`. Traceability reports can change
+  as a result, for example a reference to an unknown requirement which was
+  dropped before is now reported.
+
 ### 1.1.2
 
 * `trlc bazel dep`: update to trlc==4.0.0
