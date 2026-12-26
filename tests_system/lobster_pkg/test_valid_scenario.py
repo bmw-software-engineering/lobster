@@ -186,6 +186,29 @@ class InputFilePkgTest(LobsterPKGSystemTestCaseBase):
         asserter.assertExitCode(0)
         asserter.assertOutputFiles()
 
+    def test_same_file_name_in_different_folders(self):
+        """Packages without lobster-trace and with equal names are all kept."""
+        # lobster-trace: pkg_req.Pkg_File_Item
+        # GIVEN two packages without lobster-trace and with the same name
+        OUT_FILE = "same_file_name.lobster"
+        for folder in ("door", "window"):
+            target = Path(self._test_runner.working_dir) / "pkg_files" / folder
+            target.mkdir(parents=True)
+            shutil.copy(self._data_directory / "without_lobster_trace.pkg",
+                        target / "startup.pkg")
+        # WHEN lobster-pkg reads both folders
+        self._test_runner.cmd_args.files = ["pkg_files/door", "pkg_files/window"]
+        self._test_runner.cmd_args.out = OUT_FILE
+        self._test_runner.declare_output_file(self._data_directory / OUT_FILE)
+        completed_process = self._test_runner.run_tool_test()
+
+        # THEN the output contains both packages
+        asserter = LobsterPkgAsserter(self, completed_process, self._test_runner)
+        asserter.assertNoStdErrText()
+        asserter.assertStdOutNumAndFile(2, OUT_FILE)
+        asserter.assertExitCode(0)
+        asserter.assertOutputFiles()
+
     def test_valid_file_without_lobster_trace(self):
         # lobster-trace: pkg_req.Pkg_File_Item
         OUT_FILE = "without_lobster_trace.lobster"
