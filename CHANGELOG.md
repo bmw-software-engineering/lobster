@@ -4,6 +4,12 @@
 
 ### 1.1.3-dev
 
+* `lobster-pkg`: Test packages without a lobster-trace are now listed with
+  their path instead of only the file name, as packages with a trace already
+  are. Previously, packages with the same name in different folders replaced
+  each other in the output. The tags and locations of packages without a
+  lobster-trace in sub-folders change as a result.
+
 * All LOBSTER tools that read user input files now accept files which start 
   with a UTF-8 byte order mark (BOM).
 

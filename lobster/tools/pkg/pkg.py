@@ -334,7 +334,7 @@ class PkgTool(MultiFileInputTool):
                     if getvalues:
                         create_raw_entry(data, file.name, json.dumps(getvalues))
                     else:
-                        create_default_activity(file_content, filename, data)
+                        create_default_activity(file_content, file.name, data)
 
                 except ET.ParseError as err:
                     print(f"Error parsing XML file '{filename}' : {err}")
