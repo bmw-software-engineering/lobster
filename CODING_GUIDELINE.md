@@ -258,6 +258,41 @@ Example : `SCHEMA`, `ERROR_SEVERITY`
   error handling predictable.
 
 
+## Branch naming
+
+Branch names shall consist of a type prefix, a slash, and a short descriptive name:
+`<type>/<name>`.
+
+| Prefix | Use when the branch contains |
+| --- | --- |
+| `feature/<name>` | changes or code related to a new feature |
+| `fix/<name>` | a bug fix |
+| `internal/<name>` | changes that are not relevant to the user and concern the internal technical part only |
+
+Examples:
+- `feature/json-output-option`
+- `fix/missing-tag-in-report`
+- `fix/cpp-missing-tag`
+- `internal/refactor-config-parsing`
+
+Use lower case letters and separate words in `<name>` with hyphens.
+
+### Tool scope
+
+If a branch affects a single tool under `lobster/tools/<tool>/`,
+the name may start with the tool name, for example `fix/cpp-missing-tag`.
+This is optional.
+
+### Relation to the changelog
+
+The prefix indicates whether the change is visible to users:
+
+- `feature/` and `fix/` branches are user-visible and shall normally include
+  an entry in [CHANGELOG.md](CHANGELOG.md).
+- `internal/` branches are not user-visible and normally need no entry in
+  [CHANGELOG.md](CHANGELOG.md).
+
+
 ## Copyright
 
 Refer to [CODING_GUIDELINE_COPYRIGHT.md](CODING_GUIDELINE_COPYRIGHT.md) for copyright header requirements and examples.
